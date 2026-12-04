@@ -1,0 +1,169 @@
+---
+/**
+ * Dankeseite für die Weihnachtskarte 2026: /danke2026/ (nur Deutsch).
+ *
+ * WICHTIG: Die URL ist als QR-Code auf die Weihnachtskarten gedruckt. Datei nicht umbenennen
+ * oder verschieben, und nicht nach src/pages/[...lang]/ verlegen.
+ *
+ * Noch ein PLATZHALTER: Alles in <Placeholder> wird durch echte Inhalte ersetzt (Fotos, Namen,
+ * Antworten, Zahlen, Links). Die Seite steht in keinem Menü und ist noindex.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+import Button from '@/components/ui/Button.astro';
+import PlainHeader from '@/components/ui/PlainHeader.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/pages/SectionHeading.astro';
+import LinkCard from '@/components/pages/LinkCard.astro';
+import NewsletterForm from '@/components/pages/NewsletterForm.astro';
+import { CONTACT_EMAIL, SOCIAL } from '@/components/pages/links';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations('de');
+const newTab = t('nav.newTab');
+
+/** Die drei Länder mit je einer Stimme von vor Ort. */
+const voices = ['Kenia', 'Uganda', 'der DR Kongo'];
+
+/** Kennzahlen für "Was wir gemeinsam erreicht haben". */
+const stats: { icon: IconName; value: string; label: string }[] = [
+  { icon: 'tint', value: '[Anzahl]', label: 'WeWater-Filter im Einsatz' },
+  { icon: 'shield-check', value: '7 Jahre', label: 'läuft unser ältester Filter, und er läuft immer noch' },
+  { icon: 'university', value: '[Anzahl]', label: 'Regenwassertanks' },
+];
+---
+
+<BaseLayout
+  title="Danke, dass du dabei bist"
+  description="Ein Dankeschön von WeWater: Menschen aus Kenia, Uganda und der DR Kongo erzählen, was sauberes Wasser bei ihnen verändert."
+  alternates={{ de: '/danke2026/' }}
+  noindex
+>
+  <PlainHeader
+    eyebrow="Weihnachten 2026"
+    title="Danke, dass du dabei bist"
+    lead="Ohne dich gäbe es unsere Arbeit nicht. Ohne die Menschen vor Ort aber auch nicht: Sie kümmern sich um die Filter, kennen ihre Gemeinschaft und sehen jeden Tag, was sich verändert. Deshalb lassen wir sie hier selbst zu Wort kommen."
+  />
+
+  <!-- Stimmen von vor Ort -->
+  <Section class="grid gap-6 md:grid-cols-3">
+    {
+      voices.map((country) => (
+        <article class="bg-background-secondary flex flex-col gap-5 rounded-3xl p-6">
+          <p class="eyebrow">Stimmen aus {country}</p>
+          <div class="placeholder-photo flex aspect-4/3 items-center justify-center rounded-2xl" role="img" aria-label="Platzhalter für ein Foto">
+            <Icon name="image" class="text-muted text-4xl" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <h2 class="heading-3"><span class="placeholder">[Name]</span></h2>
+            <p class="text-muted">
+              <span class="placeholder">[Rolle]</span>, <span class="placeholder">[Ort]</span>
+            </p>
+          </div>
+          <div class="flex flex-col gap-3">
+            <p><span class="placeholder">[Antworten auf die drei Fragen]</span></p>
+          </div>
+        </article>
+      ))
+    }
+  </Section>
+
+  <!-- Was wir gemeinsam erreicht haben -->
+  <Section muted class="flex flex-col gap-10">
+    <SectionHeading eyebrow="Gemeinsam" title="Was wir gemeinsam erreicht haben" align="center" />
+    <ul class="grid gap-6 sm:grid-cols-3">
+      {
+        stats.map((stat) => (
+          <li class="bg-background shadow-surface flex flex-col items-center gap-3 rounded-3xl p-6 text-center">
+            <Icon name={stat.icon} class="text-link text-3xl" />
+            <p class="heading-2">
+              {stat.value.startsWith('[') ? <span class="placeholder">{stat.value}</span> : stat.value}
+            </p>
+            <p class="text-muted">{stat.label}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mx-auto flex max-w-(--container-prose) flex-col gap-4 text-lg">
+      <p>
+        Aktuell sind <span class="placeholder">[Anzahl]</span> WeWater-Filter im Einsatz, Stand <span
+          class="placeholder">[Datum]</span
+        >. Unser ältester Filter in <span class="placeholder">[Standort]</span> läuft seit sieben Jahren, und er läuft immer noch.
+        Dazu kommen <span class="placeholder">[Anzahl]</span> Regenwassertanks, Stand <span class="placeholder">[Datum]</span>.
+      </p>
+      <p>
+        Möglich ist das, weil zweimal im Jahr jemand nach den Filtern sieht, sie prüft und wartet, und weil <strong
+          >Menschen wie du dranbleiben.</strong
+        >
+      </p>
+    </div>
+  </Section>
+
+  <!-- Dank an frauottilie.de -->
+  <Section class="flex max-w-(--container-prose) flex-col gap-6">
+    <SectionHeading eyebrow="Unsere Weihnachtskarte" title="Ein Dank an frauottilie.de" />
+    <div class="flex flex-col gap-4 text-lg">
+      <p>
+        Das Motiv unserer Weihnachtskarte hat <span class="placeholder">[Name]</span> von frauottilie.de für uns gemalt, einem
+        Studio für nachhaltiges Papierdesign. Danke für die schöne Gestaltung und die treue Unterstützung!
+      </p>
+      <p>
+        Ihren A4-Print, dessen Gewinn komplett an uns geht, findest du hier: <span class="placeholder">[Link]</span>.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Schreib uns + Auf dem Laufenden bleiben -->
+  <Section muted class="grid gap-12 md:grid-cols-2">
+    <div class="flex flex-col gap-5">
+      <SectionHeading title="Schreib uns" />
+      <p class="text-lg">
+        Wir freuen uns über jede Nachricht von dir, ob Gruß, Frage oder ein Satz dazu, warum du dabei bist. Wir antworten dir
+        persönlich.
+      </p>
+      <LinkCard href={`mailto:${CONTACT_EMAIL}`} icon="mail" title="E-Mail an uns" text={CONTACT_EMAIL} class="w-full max-w-sm" />
+    </div>
+    <div class="flex flex-col gap-5">
+      <SectionHeading title="Auf dem Laufenden bleiben" />
+      <p class="text-lg">Neuigkeiten aus den Projekten gibt es in unserem Newsletter.</p>
+      <NewsletterForm locale="de" id="danke-newsletter" />
+      <div class="grid gap-4 sm:grid-cols-2">
+        <LinkCard
+          href={SOCIAL.instagram}
+          icon="instagram"
+          title="Instagram"
+          text="@wewater_org"
+          external
+          newTabLabel={newTab}
+        />
+        <div class="placeholder-card flex items-center gap-3 rounded-3xl p-4">
+          <Icon name="linkedin" class="text-muted text-xl" />
+          <span><span class="font-medium">LinkedIn</span> <span class="placeholder">[Link]</span></span>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Dauerhaft unterstützen -->
+  <Section class="flex flex-col items-center gap-6 text-center">
+    <h2 class="heading-2 max-w-2xl">Du möchtest uns dauerhaft unterstützen?</h2>
+    <p class="text-lg">Alle Infos dazu findest du auf unserer Spendenseite.</p>
+    <Button href="/spenden/" icon="arrow-right" size="lg">Jetzt dauerhaft unterstützen</Button>
+  </Section>
+</BaseLayout>
+
+<style>
+  /* Platzhalter sichtbar markieren, bis die echten Inhalte da sind. */
+  .placeholder {
+    border-radius: var(--radius-sm, 0.25rem);
+    background: color-mix(in oklab, var(--color-brand-orange) 22%, transparent);
+    padding-inline: 0.25em;
+    box-decoration-break: clone;
+  }
+  .placeholder-photo,
+  .placeholder-card {
+    border: 2px dashed color-mix(in oklab, var(--color-brand-orange) 60%, transparent);
+    background: color-mix(in oklab, var(--color-brand-orange) 8%, transparent);
+  }
+</style>
