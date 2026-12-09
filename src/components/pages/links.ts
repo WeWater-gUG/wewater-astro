@@ -43,6 +43,7 @@ export const SOCIAL = {
   facebook: 'https://www.facebook.com/wewater.org/',
   instagram: 'https://www.instagram.com/wewater_org/',
   youtube: 'https://www.youtube.com/channel/UC3zOjWWL5drSnoxzcj3-jqw',
+  linkedin: 'https://www.linkedin.com/company/wewater-gemeinn%C3%BCtzige-ug/',
 } as const;
 
 export const CONTACT_EMAIL = 'hi@wewater.org';

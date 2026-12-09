@@ -137,6 +137,11 @@
       "visual": false
     },
     {
+      "path": "/danke2026/",
+      "lighthouse": true,
+      "visual": false
+    },
+    {
       "path": "/impressum/",
       "lighthouse": true,
       "visual": false

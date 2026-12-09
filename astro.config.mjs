@@ -78,8 +78,8 @@ export default defineConfig({
     noindexHeader,
     mdx(),
     sitemap({
-      // Internal pages that must not be indexed.
-      filter: (page) => !page.includes('/styleguide/'),
+      // Internal pages that must not be indexed (/danke2026/: Weihnachtskarten-QR-Code, noindex).
+      filter: (page) => !page.includes('/styleguide/') && !page.includes('/danke2026/'),
       i18n: {
         defaultLocale: DEFAULT_LOCALE,
         locales: { de: 'de', en: 'en', fr: 'fr' },
