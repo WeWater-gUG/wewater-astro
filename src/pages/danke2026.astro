@@ -23,8 +23,147 @@ import { useTranslations } from '@/i18n';
 const t = useTranslations('de');
 const newTab = t('nav.newTab');
 
-/** Die drei Länder mit je einer Stimme von vor Ort. */
-const voices = ['Kenia', 'Uganda', 'der DR Kongo'];
+/**
+ * Stimmen von vor Ort, nach Land. Jede Person beantwortet dieselben drei Fragen; ein Absatz pro
+ * Eintrag in `answers`. `community` sind Zitate von Menschen aus der Gemeinschaft.
+ * Text in [eckigen Klammern] wird als Platzhalter markiert.
+ */
+type Voice = {
+  name: string;
+  role: string;
+  answers: { question: string; paragraphs: string[] }[];
+  community?: { quote: string; by: string }[];
+};
+const CHANGED = 'Was hat sich verändert?';
+const MOMENT = 'Ein Moment aus diesem Jahr';
+const THANKS = 'An die Spender:innen in Deutschland';
+
+const countries: { country: string; voices: Voice[] }[] = [
+  {
+    country: 'Kenia',
+    voices: [
+      {
+        name: 'Elizabeth Akinyi Diego',
+        role: 'Community Scout',
+        answers: [
+          {
+            question: CHANGED,
+            paragraphs: [
+              'Die Hygiene hat sich verbessert, und es gibt weniger Krankenhausbesuche wegen Krankheiten, die über das Wasser übertragen werden. Die Kinder haben auch mehr Zeit für Schule und Spiel, denn früher mussten sie weite Wege gehen, um Wasser zu holen.',
+            ],
+          },
+          {
+            question: MOMENT,
+            paragraphs: [
+              'Ein fünfjähriges Kind zu sehen, das neugierig die einfache Wartung am Filter machen wollte und dafür WaterGuard hineingoss. Das zeigt, dass die Kinder den Zugang zu sauberem, sicherem Wasser schätzen und dass die Filter nachhaltig sind: Die Kinder interessieren sich dafür, und die Familien und die Gemeinschaft übernehmen Verantwortung. Außerdem fragen Nachbar:innen nach Filtern, und das Wasser aus dem Filter wird in der Gemeinschaft geteilt.',
+            ],
+          },
+          {
+            question: THANKS,
+            paragraphs: ['Wir sind sehr dankbar, denn die Filter haben für die Gemeinschaften viel Gutes bewirkt.'],
+          },
+        ],
+      },
+      {
+        name: 'Mackenzie',
+        role: '[Rolle]',
+        answers: [
+          {
+            question: CHANGED,
+            paragraphs: [
+              'In den Gemeinschaften hat sich seit der Installation der Wassertanks und Wasserfilter viel verändert. Frauen, Kinder und andere Familienmitglieder verbringen weniger Zeit damit, Wasser zu suchen und zu holen. Diese Zeit kann jetzt in Landwirtschaft, Bildung, kleine Geschäfte und andere Tätigkeiten fließen.',
+              'Die meisten Menschen in diesen Gemeinschaften haben früher Chlor gekauft, um ihr Wasser sauber zu machen. Ein gutes Beispiel ist die Gemeinschaft in Sukumawiki, die auf Wasser aus Seen und Wasserlöchern angewiesen war. Seit die Wassertanks und Filter da sind, kaufen sie kein Chlor mehr. Das hat ihnen viel Geld gespart, das jetzt in andere Bedürfnisse des Haushalts fließen kann, und so hat sich ihr Leben verbessert.',
+            ],
+          },
+          {
+            question: MOMENT,
+            paragraphs: [
+              'Stolz und glücklich hat mich gemacht, den positiven Unterschied zu sehen, den die Installation für die Gemeinschaft gebracht hat. Zu sehen, wie Menschen aus Sukumawiki und Kabonyo davon profitieren, besonders Frauen und Kinder, hat mich sehr erfüllt. Mehr als 100 Haushalte haben direkt von den 10.000 Litern profitiert, die installiert wurden. Sie kochen ihr Trinkwasser nicht mehr ab, holen kein schmutziges Wasser mehr aus Seen, Flüssen und Wasserlöchern und kaufen auch kein Trinkwasser mehr.',
+              'In Sukumawiki, Burlowo, Kabondo, Esihoola und Shinyalu habe ich mich über die Begeisterung, die Wertschätzung und das Gefühl gefreut, dass die Menschen die Anlagen als ihre eigenen betrachten. Ein gutes Beispiel ist das Gesundheitszentrum Shinyalu, wo es drei Filter gibt: Schwangere trinken sauberes, sicheres Wasser, und Kinder und Kranke müssen kein Trinkwasser mehr kaufen oder mitbringen.',
+              'Funktionierende Wassertanks und Filter zu sehen, die der Gemeinschaft noch lange dienen können, ist ein Segen für viele kenianische Gemeinschaften.',
+            ],
+          },
+          {
+            question: THANKS,
+            paragraphs: [
+              'Im Namen der Gemeinschaften möchte ich allen Spender:innen herzlich danken, die es möglich gemacht haben, dass diese Gemeinschaften Wassertanks und Filter bekommen. Eure Unterstützung macht einen spürbaren Unterschied, besonders für Haushalte, die früher Mühe hatten, an sicheres Wasser zu kommen. Wasser ist Leben, und so hat WeWater Leben in die kenianischen Gemeinschaften gepumpt, die diese Anlagen nutzen.',
+              'Vielen, vielen Dank an die Spender:innen und das WeWater-Team in Deutschland. Ahsanteni sana.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    country: 'der DR Kongo',
+    voices: [
+      {
+        name: 'Sango Shila',
+        role: 'Direktor von À Portée de Mains',
+        answers: [
+          {
+            question: CHANGED,
+            paragraphs: [
+              'Vor dem Projekt hatten die Bewohner:innen dieser Gemeinschaft enorme Schwierigkeiten, an Trinkwasser zu kommen. Seit die Filter da sind, sind die Krankheitsfälle, die mit schmutzigen Händen zusammenhängen, an den Orten mit Filtern spürbar zurückgegangen.',
+              'Heute hat sich die Lage deutlich verändert. Die Haushalte kommen leichter an Trinkwasser. Die Frauen verbringen weniger Zeit mit dem Wasserholen und haben mehr Zeit für ihre Arbeit und ihre Familien. Die Kinder gewöhnen sich nach und nach bessere Hygiene an, vor allem das Händewaschen in den wichtigen Momenten. In den Schulen hat das verbesserte Regenwassersystem von À Portée de Mains zu einer saubereren Umgebung beigetragen, in der man besser lernen kann.',
+            ],
+          },
+          {
+            question: MOMENT,
+            paragraphs: [
+              'Was uns besonders bewegt und erleichtert hat: Die Frauen kommen vom Feld und trinken in großer Zahl Wasser aus dem Filter am Ende des Dorfes. Er steht an der Straße, die die meisten Bäuerinnen und Bauern auf dem Weg zu ihren Feldern nehmen. Für uns ist das ein Zeichen, dass das Projekt sein Ziel erreicht hat.',
+            ],
+          },
+        ],
+        community: [
+          {
+            quote:
+              'Ich heiße Christine Walulenda, bin 32 Jahre alt und Mutter von drei Kindern. Lange hatten wir kein Trinkwasser, wenn wir zu den Feldern gehen wollten. Dank dieses Projekts steht jetzt ein Filter an der Stelle, an der der Weg zu den Feldern vorbeiführt. Seitdem finden wir ohne Schwierigkeiten Trinkwasser. Deshalb danken wir WeWater und APM, dass sie an uns Bäuerinnen und Bauern gedacht haben.',
+            by: 'Christine Walulenda',
+          },
+          {
+            quote:
+              'Manchmal haben wir Wasser aus ungeschützten Quellen genutzt, deshalb wurden unsere Kinder oft krank. Seit das Projekt da ist, haben wir Trinkwasser in der Nähe. Unsere Kinder lernen auch, sich die Hände mit Seife zu waschen. Unser Leben hat sich wirklich verändert.',
+            by: 'Therese Niyonkuru',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    country: 'Uganda',
+    voices: [
+      {
+        name: '[Name]',
+        role: '[Rolle], [Ort]',
+        answers: [
+          {
+            question: CHANGED,
+            paragraphs: [
+              'Das Leben der Menschen hat sich wirklich verändert. Sie stecken sich nicht mehr mit den Krankheiten an, die über das Wasser übertragen werden und die sie früher hatten. Die weiten Wege, die sie früher für Trinkwasser zurücklegen mussten, belasten sie nicht mehr, und auch nicht der Brennstoff, den sie zum Abkochen des Trinkwassers brauchten. Das bisschen Geld, das sie so sparen, haben sie jetzt für andere dringende Bedürfnisse.',
+            ],
+          },
+          {
+            question: MOMENT,
+            paragraphs: [
+              'Der Tag im Juli, als ich zur routinemäßigen Wartung des Wasserfilters gefahren bin. Ich habe mir das trübe, verschmutzte Wasser aus dem Wasserbecken im Tal angesehen und dann das gefilterte Wasser aus dem WeWater-Filter. Das hat mich so stolz gemacht, dass wir das Leben dieser Menschen besser machen.',
+            ],
+          },
+          {
+            question: THANKS,
+            paragraphs: [
+              'Ich kann unseren lieben Unterstützer:innen nur ein langes Leben wünschen. Möge der liebe Gott euch und eure Familien behüten. Wir sind stolz auf euch, weil ihr es möglich macht, dass Menschen in Uganda in schwer erreichbaren Dörfern Zugang zu sauberem Wasser haben, denn jeder Mensch hat ein Recht auf sauberes Wasser. Vielen Dank und frohe Weihnachten euch allen!',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];
+
+/** Splits "[Rolle], [Ort]" into plain text and placeholder parts. */
+const parts = (text: string) =>
+  text.split(/(\[[^\]]+\])/).filter(Boolean).map((part) => ({ text: part, placeholder: part.startsWith('[') }));
 
 /** Kennzahlen für "Was wir gemeinsam erreicht haben". */
 const stats: { icon: IconName; value: string; label: string }[] = [
@@ -47,24 +186,56 @@ const stats: { icon: IconName; value: string; label: string }[] = [
   />
 
   <!-- Stimmen von vor Ort -->
-  <Section class="grid gap-6 md:grid-cols-3">
+  <Section class="flex flex-col gap-16">
     {
-      voices.map((country) => (
-        <article class="bg-background-secondary flex flex-col gap-5 rounded-3xl p-6">
-          <p class="eyebrow">Stimmen aus {country}</p>
-          <div class="placeholder-photo flex aspect-4/3 items-center justify-center rounded-2xl" role="img" aria-label="Platzhalter für ein Foto">
-            <Icon name="image" class="text-muted text-4xl" />
-          </div>
-          <div class="flex flex-col gap-1">
-            <h2 class="heading-3"><span class="placeholder">[Name]</span></h2>
-            <p class="text-muted">
-              <span class="placeholder">[Rolle]</span>, <span class="placeholder">[Ort]</span>
-            </p>
-          </div>
-          <div class="flex flex-col gap-3">
-            <p><span class="placeholder">[Antworten auf die drei Fragen]</span></p>
-          </div>
-        </article>
+      countries.map(({ country, voices }) => (
+        <div class="flex flex-col gap-6">
+          <h2 class="heading-2">Stimmen aus {country}</h2>
+          {voices.map((voice) => (
+            <article class="bg-background-secondary grid gap-8 rounded-3xl p-6 md:grid-cols-[16rem_minmax(0,1fr)] md:p-10 lg:gap-12">
+              <!-- Foto und Name: bleiben auf großen Bildschirmen beim Scrollen stehen -->
+              <div class="flex flex-col gap-4 md:sticky md:top-28 md:self-start">
+                <div
+                  class="placeholder-photo flex aspect-4/5 max-w-64 items-center justify-center rounded-2xl"
+                  role="img"
+                  aria-label="Platzhalter für ein Foto"
+                >
+                  <Icon name="image" class="text-muted text-4xl" />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="heading-3">
+                    {parts(voice.name).map((p) => (p.placeholder ? <span class="placeholder">{p.text}</span> : p.text))}
+                  </h3>
+                  <p class="text-muted">
+                    {parts(voice.role).map((p) => (p.placeholder ? <span class="placeholder">{p.text}</span> : p.text))}
+                  </p>
+                </div>
+              </div>
+              <!-- Die drei Fragen -->
+              <div class="flex max-w-(--container-prose) flex-col gap-8">
+                {voice.answers.map((answer) => (
+                  <div class="flex flex-col gap-3">
+                    <h4 class="eyebrow">{answer.question}</h4>
+                    {answer.paragraphs.map((paragraph) => (
+                      <p class="text-lg">{paragraph}</p>
+                    ))}
+                  </div>
+                ))}
+                {voice.community && (
+                  <div class="flex flex-col gap-4">
+                    <h4 class="eyebrow">Stimmen aus der Gemeinschaft</h4>
+                    {voice.community.map((c) => (
+                      <figure class="bg-background flex flex-col gap-3 rounded-2xl p-6">
+                        <blockquote class="text-lg">„{c.quote}“</blockquote>
+                        <figcaption class="text-muted font-medium">{c.by}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       ))
     }
   </Section>
