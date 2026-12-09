@@ -63,7 +63,16 @@ const commentDepth = (id: number | undefined, depth = 0): number => {
   type="article"
 >
   <article>
-    <HeroOverlay image={data.hero} alt={data.heroAlt} inset size="medium" position="bottom" overlay="dark" width="full">
+    <HeroOverlay
+      image={data.hero}
+      alt={data.heroAlt}
+      inset
+      size="medium"
+      position="bottom"
+      overlay="dark"
+      width="full"
+      objectPosition={data.heroPosition}
+    >
       <CategoryChips slot="eyebrow" categories={data.categories} locale={locale} tone="light" inline />
       {/* Hyphenate only long words, so product names such as "AQQAcube" are not split on phones. */}
       <span slot="title" class="heading-1 block text-white [hyphenate-limit-chars:10_4_4]">{data.title}</span>
