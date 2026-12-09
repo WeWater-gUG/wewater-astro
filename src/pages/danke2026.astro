@@ -19,6 +19,8 @@ import NewsletterForm from '@/components/pages/NewsletterForm.astro';
 import { CONTACT_EMAIL, SOCIAL } from '@/components/pages/links';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { useTranslations } from '@/i18n';
+import { Picture } from 'astro:assets';
+import elizabethPhoto from '@/assets/team/elizabeth-diego.jpg';
 
 const t = useTranslations('de');
 const newTab = t('nav.newTab');
@@ -31,6 +33,8 @@ const newTab = t('nav.newTab');
 type Voice = {
   name: string;
   role: string;
+  /** Foto aus src/assets; ohne Foto erscheint ein Platzhalter. */
+  photo?: ImageMetadata;
   answers: { question: string; paragraphs: string[] }[];
   community?: { quote: string; by: string }[];
 };
@@ -45,6 +49,7 @@ const countries: { country: string; voices: Voice[] }[] = [
       {
         name: 'Elizabeth Akinyi Diego',
         role: 'Community Scout',
+        photo: elizabethPhoto,
         answers: [
           {
             question: CHANGED,
@@ -65,22 +70,20 @@ const countries: { country: string; voices: Voice[] }[] = [
         ],
       },
       {
-        name: 'Mackenzie',
-        role: '[Rolle]',
+        name: 'Mackenzie Wena',
+        role: 'Projektmitarbeiter',
         answers: [
           {
             question: CHANGED,
             paragraphs: [
-              'In den Gemeinschaften hat sich seit der Installation der Wassertanks und Wasserfilter viel verändert. Frauen, Kinder und andere Familienmitglieder verbringen weniger Zeit damit, Wasser zu suchen und zu holen. Diese Zeit kann jetzt in Landwirtschaft, Bildung, kleine Geschäfte und andere Tätigkeiten fließen.',
               'Die meisten Menschen in diesen Gemeinschaften haben früher Chlor gekauft, um ihr Wasser sauber zu machen. Ein gutes Beispiel ist die Gemeinschaft in Sukumawiki, die auf Wasser aus Seen und Wasserlöchern angewiesen war. Seit die Wassertanks und Filter da sind, kaufen sie kein Chlor mehr. Das hat ihnen viel Geld gespart, das jetzt in andere Bedürfnisse des Haushalts fließen kann, und so hat sich ihr Leben verbessert.',
             ],
           },
           {
             question: MOMENT,
             paragraphs: [
-              'Stolz und glücklich hat mich gemacht, den positiven Unterschied zu sehen, den die Installation für die Gemeinschaft gebracht hat. Zu sehen, wie Menschen aus Sukumawiki und Kabonyo davon profitieren, besonders Frauen und Kinder, hat mich sehr erfüllt. Mehr als 100 Haushalte haben direkt von den 10.000 Litern profitiert, die installiert wurden. Sie kochen ihr Trinkwasser nicht mehr ab, holen kein schmutziges Wasser mehr aus Seen, Flüssen und Wasserlöchern und kaufen auch kein Trinkwasser mehr.',
+              'Zu sehen, wie Menschen aus Sukumawiki und Kabonyo davon profitieren, besonders Frauen und Kinder, hat mich sehr erfüllt. Mehr als 100 Haushalte haben direkt von den 10.000 Litern profitiert, die installiert wurden. Sie kochen ihr Trinkwasser nicht mehr ab, holen kein schmutziges Wasser mehr aus Seen, Flüssen und Wasserlöchern und kaufen auch kein Trinkwasser mehr.',
               'In Sukumawiki, Burlowo, Kabondo, Esihoola und Shinyalu habe ich mich über die Begeisterung, die Wertschätzung und das Gefühl gefreut, dass die Menschen die Anlagen als ihre eigenen betrachten. Ein gutes Beispiel ist das Gesundheitszentrum Shinyalu, wo es drei Filter gibt: Schwangere trinken sauberes, sicheres Wasser, und Kinder und Kranke müssen kein Trinkwasser mehr kaufen oder mitbringen.',
-              'Funktionierende Wassertanks und Filter zu sehen, die der Gemeinschaft noch lange dienen können, ist ein Segen für viele kenianische Gemeinschaften.',
             ],
           },
           {
@@ -179,11 +182,10 @@ const stats: { icon: IconName; value: string; label: string }[] = [
   alternates={{ de: '/danke2026/' }}
   noindex
 >
-  <PlainHeader
-    eyebrow="Weihnachten 2026"
-    title="Danke, dass du dabei bist"
-    lead="Ohne dich gäbe es unsere Arbeit nicht. Ohne die Menschen vor Ort aber auch nicht: Sie kümmern sich um die Filter, kennen ihre Gemeinschaft und sehen jeden Tag, was sich verändert. Deshalb lassen wir sie hier selbst zu Wort kommen."
-  />
+  <PlainHeader lead="Ohne dich gäbe es unsere Arbeit nicht. Doch ohne unsere Partner vor Ort auch nicht: Sie kümmern sich um die Filter, sind die Ansprechpartner für die Menschen, kennen ihre Gemeinschaften und sehen, was sich verändert. Wir lassen sie hier selbst zu Wort kommen.">
+    <span slot="eyebrow" class="text-xl">Weihnachten 2026</span>
+    <span slot="title" class="text-3xl">Danke, dass du dabei bist</span>
+  </PlainHeader>
 
   <!-- Stimmen von vor Ort -->
   <Section class="flex flex-col gap-16">
@@ -195,13 +197,24 @@ const stats: { icon: IconName; value: string; label: string }[] = [
             <article class="bg-background-secondary grid gap-8 rounded-3xl p-6 md:grid-cols-[16rem_minmax(0,1fr)] md:p-10 lg:gap-12">
               <!-- Foto und Name: bleiben auf großen Bildschirmen beim Scrollen stehen -->
               <div class="flex flex-col gap-4 md:sticky md:top-28 md:self-start">
-                <div
-                  class="placeholder-photo flex aspect-4/5 max-w-64 items-center justify-center rounded-2xl"
-                  role="img"
-                  aria-label="Platzhalter für ein Foto"
-                >
-                  <Icon name="image" class="text-muted text-4xl" />
-                </div>
+                {voice.photo ? (
+                  <Picture
+                    src={voice.photo}
+                    alt={`Porträt von ${voice.name}`}
+                    widths={[256, 512]}
+                    sizes="16rem"
+                    formats={['avif', 'webp']}
+                    class="aspect-4/5 w-full max-w-64 rounded-2xl object-cover"
+                  />
+                ) : (
+                  <div
+                    class="placeholder-photo flex aspect-4/5 max-w-64 items-center justify-center rounded-2xl"
+                    role="img"
+                    aria-label="Platzhalter für ein Foto"
+                  >
+                    <Icon name="image" class="text-muted text-4xl" />
+                  </div>
+                )}
                 <div class="flex flex-col gap-1">
                   <h3 class="heading-3">
                     {parts(voice.name).map((p) => (p.placeholder ? <span class="placeholder">{p.text}</span> : p.text))}
@@ -242,7 +255,7 @@ const stats: { icon: IconName; value: string; label: string }[] = [
 
   <!-- Was wir gemeinsam erreicht haben -->
   <Section muted class="flex flex-col gap-10">
-    <SectionHeading eyebrow="Gemeinsam" title="Was wir gemeinsam erreicht haben" align="center" />
+    <SectionHeading title="Was wir gemeinsam erreicht haben" align="center" />
     <ul class="grid gap-6 sm:grid-cols-3">
       {
         stats.map((stat) => (
@@ -276,11 +289,13 @@ const stats: { icon: IconName; value: string; label: string }[] = [
     <SectionHeading eyebrow="Unsere Weihnachtskarte" title="Ein Dank an frauottilie.de" />
     <div class="flex flex-col gap-4 text-lg">
       <p>
-        Das Motiv unserer Weihnachtskarte hat <span class="placeholder">[Name]</span> von frauottilie.de für uns gemalt, einem
+        Das Motiv unserer Weihnachtskarte hat Andrea von frauottilie.de für uns gemalt, einem
         Studio für nachhaltiges Papierdesign. Danke für die schöne Gestaltung und die treue Unterstützung!
       </p>
       <p>
-        Ihren A4-Print, dessen Gewinn komplett an uns geht, findest du hier: <span class="placeholder">[Link]</span>.
+        Neben den vielfältigen Prints in ihrem Shop unterstützt uns das Team von Frau Ottilie auch mit dem Verkauf eines
+        A4-Prints, dessen Gewinn an uns geht! Du findest ihn
+        <a class="text-link underline" href="https://www.frauottilie.de/products/print-a4-wewater-spendenartikel">hier im Shop von Frau Ottilie</a>.
       </p>
     </div>
   </Section>
