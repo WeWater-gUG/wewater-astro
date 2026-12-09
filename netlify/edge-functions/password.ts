@@ -1,12 +1,14 @@
 /**
- * Password gate for preview.wewater.org and deploy previews until cutover.
+ * Password gate for preview.wewater.org (the Netlify project `wewater-preview`, built from the
+ * `preview` branch) and its deploy previews.
  *
  * Netlify's built-in password protection needs a paid plan, so this edge function asks for HTTP basic
- * auth on every request instead. The password is the SITE_PASSWORD environment variable, set in the
- * Netlify UI (Project configuration > Environment variables), never in this repo. Any username is
- * accepted. Without SITE_PASSWORD the site is public. A changed password applies from the next deploy.
+ * auth instead. The password is the SITE_PASSWORD environment variable, set in the Netlify UI of
+ * `wewater-preview` (Project configuration > Environment variables), never in this repo. Any username
+ * is accepted. A changed password applies from the next deploy.
  *
- * AT CUTOVER: delete this file and the SITE_PASSWORD variable so wewater.org is public.
+ * The live project `wewater-updated` (www.wewater.org) has no SITE_PASSWORD, so there the function
+ * lets every request through. Never set SITE_PASSWORD on `wewater-updated`.
  */
 
 // Just enough of the Netlify edge runtime's types that `astro check` needs no extra package.
@@ -46,6 +48,11 @@ function givenPassword(request: Request): string | null {
 
 export const config = {
   path: '/*',
-  // Let's Encrypt must reach its challenge files to renew the HTTPS certificate.
-  excludedPath: ['/.well-known/acme-challenge/*'],
+  excludedPath: [
+    // Let's Encrypt must reach its challenge files to renew the HTTPS certificate.
+    '/.well-known/acme-challenge/*',
+    // Hashed build assets (CSS, JS, fonts, images): the gate protects the pages, and skipping these
+    // keeps the function from running on every asset request of the live site.
+    '/_astro/*',
+  ],
 };
