@@ -62,6 +62,11 @@ const blog = defineCollection({
       categories: z.array(z.enum(categoryKeys)).default([]),
       /** Hero image, relative to this file (usually ../../../assets/wp/<yyyy>/<mm>/<file>). */
       hero: image(),
+      /**
+       * Which part of the hero photo stays visible in the post header, which crops it to a wide
+       * banner. Default center; top for portraits where the head would be cut off.
+       */
+      heroPosition: z.enum(['center', 'top', 'bottom']).default('center'),
       /** Teaser text for cards (plain text). */
       excerpt: z.string().optional(),
       comments: z.array(comment).default([]),
