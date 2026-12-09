@@ -175,7 +175,7 @@ const parts = (text: string) =>
 const stats: { icon: IconName; value: string; label: string }[] = [
   { icon: 'tint', value: '[Anzahl]', label: 'WeWater-Filter im Einsatz' },
   { icon: 'shield-check', value: '7 Jahre', label: 'läuft unser ältester Filter, und er läuft immer noch' },
-  { icon: 'university', value: '[Anzahl]', label: 'Regenwassertanks' },
+  { icon: 'water-tank', value: '[Anzahl]', label: 'Regenwassertanks' },
 ];
 ---
 
@@ -344,10 +344,14 @@ const stats: { icon: IconName; value: string; label: string }[] = [
           external
           newTabLabel={newTab}
         />
-        <div class="placeholder-card flex items-center gap-3 rounded-3xl p-4">
-          <Icon name="linkedin" class="text-muted text-xl" />
-          <span><span class="font-medium">LinkedIn</span> <span class="placeholder">[Link]</span></span>
-        </div>
+        <LinkCard
+          href={SOCIAL.linkedin}
+          icon="linkedin"
+          title="LinkedIn"
+          text="WeWater gemeinnützige UG"
+          external
+          newTabLabel={newTab}
+        />
       </div>
     </div>
   </Section>
