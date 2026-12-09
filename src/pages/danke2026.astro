@@ -56,13 +56,13 @@ const countries: { country: string; voices: Voice[] }[] = [
           {
             question: CHANGED,
             paragraphs: [
-              'Die Hygiene hat sich verbessert, und es gibt weniger Krankenhausbesuche wegen Krankheiten, die über das Wasser übertragen werden. Die Kinder haben auch mehr Zeit für Schule und Spiel, denn früher mussten sie weite Wege gehen, um Wasser zu holen.',
+              'Die Hygiene hat sich verbessert, es gibt weniger Krankenhausbesuche wegen Krankheiten, die über das Wasser übertragen werden. Die Kinder haben auch mehr Zeit für Schule und Spiel. Früher mussten sie weite Wege gehen, um Wasser zu holen.',
             ],
           },
           {
             question: MOMENT,
             paragraphs: [
-              'Ein fünfjähriges Kind zu sehen, das neugierig die einfache Wartung am Filter machen wollte und dafür WaterGuard hineingoss. Das zeigt, dass die Kinder den Zugang zu sauberem, sicherem Wasser schätzen und dass die Filter nachhaltig sind: Die Kinder interessieren sich dafür, und die Familien und die Gemeinschaft übernehmen Verantwortung. Außerdem fragen Nachbar:innen nach Filtern, und das Wasser aus dem Filter wird in der Gemeinschaft geteilt.',
+              'Ein fünfjähriges Kind zu sehen, das neugierig die einfache Wartung am Filter machen wollte und dafür WaterGuard hineingoss – natürlich unter Aufsicht. Das zeigt, dass die Kinder den Zugang zu sauberem, sicherem Wasser schätzen und dass die Filter nachhaltig wirken. Die Kinder interessieren sich dafür, die Familien und die Gemeinschaft übernehmen Verantwortung. Das gefilterte Wasser wird in der Gemeinschaft geteilt.',
             ],
           },
           {
@@ -120,18 +120,19 @@ const countries: { country: string; voices: Voice[] }[] = [
             ],
           },
         ],
-        community: [
-          {
-            quote:
-              'Ich heiße Christine Walulenda, bin 32 Jahre alt und Mutter von drei Kindern. Lange hatten wir kein Trinkwasser, wenn wir zu den Feldern gehen wollten. Dank dieses Projekts steht jetzt ein Filter an der Stelle, an der der Weg zu den Feldern vorbeiführt. Seitdem finden wir ohne Schwierigkeiten Trinkwasser. Deshalb danken wir WeWater und APM, dass sie an uns Bäuerinnen und Bauern gedacht haben.',
-            by: 'Christine Walulenda',
-          },
-          {
-            quote:
-              'Manchmal haben wir Wasser aus ungeschützten Quellen genutzt, deshalb wurden unsere Kinder oft krank. Seit das Projekt da ist, haben wir Trinkwasser in der Nähe. Unsere Kinder lernen auch, sich die Hände mit Seife zu waschen. Unser Leben hat sich wirklich verändert.',
-            by: 'Therese Niyonkuru',
-          },
-        ],
+        // Vorerst ausgeblendet (Zitate aus der Gemeinschaft). Zum Einblenden die Kommentarzeichen entfernen.
+        // community: [
+        //   {
+        //     quote:
+        //       'Ich heiße Christine Walulenda, bin 32 Jahre alt und Mutter von drei Kindern. Lange hatten wir kein Trinkwasser, wenn wir zu den Feldern gehen wollten. Dank dieses Projekts steht jetzt ein Filter an der Stelle, an der der Weg zu den Feldern vorbeiführt. Seitdem finden wir ohne Schwierigkeiten Trinkwasser. Deshalb danken wir WeWater und APM, dass sie an uns Bäuerinnen und Bauern gedacht haben.',
+        //     by: 'Christine Walulenda',
+        //   },
+        //   {
+        //     quote:
+        //       'Manchmal haben wir Wasser aus ungeschützten Quellen genutzt, deshalb wurden unsere Kinder oft krank. Seit das Projekt da ist, haben wir Trinkwasser in der Nähe. Unsere Kinder lernen auch, sich die Hände mit Seife zu waschen. Unser Leben hat sich wirklich verändert.',
+        //     by: 'Therese Niyonkuru',
+        //   },
+        // ],
       },
     ],
   },
@@ -139,8 +140,8 @@ const countries: { country: string; voices: Voice[] }[] = [
     country: 'Uganda',
     voices: [
       {
-        name: '[Name]',
-        role: '[Rolle], [Ort]',
+        name: 'Joseph Ssebunya',
+        role: 'Community Scout',
         answers: [
           {
             question: CHANGED,
@@ -234,7 +235,7 @@ const stats: { icon: IconName; value: string; label: string }[] = [
               <div class="flex max-w-(--container-prose) flex-col gap-8">
                 {voice.answers.map((answer) => (
                   <div class="flex flex-col gap-3">
-                    <h4 class="eyebrow">{answer.question}</h4>
+                    <h4 class="heading-3 text-link">{answer.question}</h4>
                     {answer.paragraphs.map((paragraph) => (
                       <p class="text-lg">{paragraph}</p>
                     ))}
@@ -242,7 +243,7 @@ const stats: { icon: IconName; value: string; label: string }[] = [
                 ))}
                 {voice.community && (
                   <div class="flex flex-col gap-4">
-                    <h4 class="eyebrow">Stimmen aus der Gemeinschaft</h4>
+                    <h4 class="heading-3 text-link">Stimmen aus der Gemeinschaft</h4>
                     {voice.community.map((c) => (
                       <figure class="bg-background flex flex-col gap-3 rounded-2xl p-6">
                         <blockquote class="text-lg">„{c.quote}“</blockquote>
