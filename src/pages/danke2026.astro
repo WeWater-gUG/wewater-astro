@@ -21,6 +21,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { useTranslations } from '@/i18n';
 import { Picture } from 'astro:assets';
 import elizabethPhoto from '@/assets/team/elizabeth-diego.jpg';
+import mackenziePhoto from '@/assets/danke2026/mackenzie-wena.jpg';
+import cardMotif from '@/assets/danke2026/weihnachtskarte-tanne.jpg';
 
 const t = useTranslations('de');
 const newTab = t('nav.newTab');
@@ -72,6 +74,7 @@ const countries: { country: string; voices: Voice[] }[] = [
       {
         name: 'Mackenzie Wena',
         role: 'Projektmitarbeiter',
+        photo: mackenziePhoto,
         answers: [
           {
             question: CHANGED,
@@ -200,8 +203,12 @@ const stats: { icon: IconName; value: string; label: string }[] = [
                   <Picture
                     src={voice.photo}
                     alt={`Porträt von ${voice.name}`}
-                    widths={[256, 512]}
-                    sizes="16rem"
+                    width={256}
+                    height={320}
+                    densities={[1, 2]}
+                    fit="cover"
+                    position="top"
+                    quality={85}
                     formats={['avif', 'webp']}
                     class="aspect-4/5 w-full max-w-64 rounded-2xl object-cover"
                   />
@@ -284,7 +291,16 @@ const stats: { icon: IconName; value: string; label: string }[] = [
   </Section>
 
   <!-- Dank an frauottilie.de -->
-  <Section class="flex max-w-(--container-prose) flex-col gap-6">
+  <Section class="grid items-center gap-10 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
+    <Picture
+      src={cardMotif}
+      alt="Motiv unserer Weihnachtskarte: eine gemalte Tanne in einem Wassereimer, darüber gelbe Sterne, darunter „Frohes Fest“"
+      widths={[288, 576]}
+      sizes="(min-width: 48rem) 18rem, 100vw"
+      formats={['avif', 'webp']}
+      class="shadow-surface mx-auto w-full max-w-72 rounded-2xl"
+    />
+    <div class="flex max-w-(--container-prose) flex-col gap-6">
     <SectionHeading eyebrow="Unsere Weihnachtskarte" title="Ein Dank an frauottilie.de" />
     <div class="flex flex-col gap-4 text-lg">
       <p>
@@ -297,6 +313,7 @@ const stats: { icon: IconName; value: string; label: string }[] = [
         <a class="text-link underline" href="https://www.frauottilie.de/products/print-a4-wewater-spendenartikel">hier im Shop von Frau Ottilie</a>.
       </p>
     </div>
+    </div>
   </Section>
 
   <!-- Schreib uns + Auf dem Laufenden bleiben -->
@@ -304,8 +321,12 @@ const stats: { icon: IconName; value: string; label: string }[] = [
     <div class="flex flex-col gap-5">
       <SectionHeading title="Schreib uns" />
       <p class="text-lg">
-        Wir freuen uns über jede Nachricht von dir, ob Gruß, Frage oder ein Satz dazu, warum du dabei bist. Wir antworten dir
-        persönlich.
+        Hat dir unsere Weihnachtskarte gefallen? Wir freuen uns über jede Nachricht von dir, ob Gruß, Frage oder ein Satz dazu,
+        warum du dabei bist. Wir antworten dir persönlich.
+      </p>
+      <p class="text-lg">
+        Bist du monatliche:r Spender:in und hast unsere Weihnachtskarte nicht erhalten? Wahrscheinlich haben wir deine Daten
+        nicht. Melde dich bei uns, wir nehmen dich gerne mit auf.
       </p>
       <LinkCard href={`mailto:${CONTACT_EMAIL}`} icon="mail" title="E-Mail an uns" text={CONTACT_EMAIL} class="w-full max-w-sm" />
     </div>
