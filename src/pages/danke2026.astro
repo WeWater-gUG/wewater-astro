@@ -22,6 +22,7 @@ import { useTranslations } from '@/i18n';
 import { Picture } from 'astro:assets';
 import elizabethPhoto from '@/assets/team/elizabeth-diego.jpg';
 import mackenziePhoto from '@/assets/danke2026/mackenzie-wena.jpg';
+import josephPhoto from '@/assets/danke2026/joseph-ssebunya.jpg';
 import cardMotif from '@/assets/danke2026/weihnachtskarte-tanne.jpg';
 
 const t = useTranslations('de');
@@ -142,6 +143,7 @@ const countries: { country: string; voices: Voice[] }[] = [
       {
         name: 'Joseph Ssebunya',
         role: 'Community Scout',
+        photo: josephPhoto,
         answers: [
           {
             question: CHANGED,
