@@ -101,7 +101,7 @@ const countries: { country: string; voices: Voice[] }[] = [
     ],
   },
   {
-    country: 'der DR Kongo',
+    country: 'DR Kongo',
     voices: [
       {
         name: 'Sango Shila',
@@ -169,9 +169,12 @@ const countries: { country: string; voices: Voice[] }[] = [
   },
 ];
 
-/** Splits "[Rolle], [Ort]" into plain text and placeholder parts. */
-const parts = (text: string) =>
-  text.split(/(\[[^\]]+\])/).filter(Boolean).map((part) => ({ text: part, placeholder: part.startsWith('[') }));
+/** Alle Stimmen als eine Folge von Folien. */
+const slides = countries.flatMap(({ country, voices }) => voices.map((voice) => ({ ...voice, country })));
+
+/** "Stimme aus Kenia", aber "Stimme aus der DR Kongo". */
+const from = (country: string) => (country === 'DR Kongo' ? 'der DR Kongo' : country);
+
 
 /** Kennzahlen für "Was wir gemeinsam erreicht haben". */
 const stats: { icon: IconName; value: string; label: string }[] = [
@@ -192,74 +195,131 @@ const stats: { icon: IconName; value: string; label: string }[] = [
     <span slot="title" class="text-3xl">Danke, dass du dabei bist</span>
   </PlainHeader>
 
-  <!-- Stimmen von vor Ort -->
-  <Section class="flex flex-col gap-16">
-    {
-      countries.map(({ country, voices }) => (
-        <div class="flex flex-col gap-6">
-          <h2 class="heading-2">Stimmen aus {country}</h2>
-          {voices.map((voice) => (
-            <article class="bg-background-secondary grid gap-8 rounded-3xl p-6 md:grid-cols-[16rem_minmax(0,1fr)] md:p-10 lg:gap-12">
-              <!-- Foto und Name: bleiben auf großen Bildschirmen beim Scrollen stehen -->
-              <div class="flex flex-col gap-4 md:sticky md:top-28 md:self-start">
-                {voice.photo ? (
-                  <Picture
-                    src={voice.photo}
-                    alt={`Porträt von ${voice.name}`}
-                    width={256}
-                    height={320}
-                    densities={[1, 2]}
-                    fit="cover"
-                    position="top"
-                    quality={85}
-                    formats={['avif', 'webp']}
-                    class="aspect-4/5 w-full max-w-64 rounded-2xl object-cover"
-                  />
-                ) : (
-                  <div
-                    class="placeholder-photo flex aspect-4/5 max-w-64 items-center justify-center rounded-2xl"
-                    role="img"
-                    aria-label="Platzhalter für ein Foto"
-                  >
-                    <Icon name="image" class="text-muted text-4xl" />
+  <!-- Stimmen von vor Ort: eine Person pro Folie, wischen oder klicken -->
+  <Section class="flex flex-col gap-8">
+    <div class="flex flex-col gap-2">
+      <h2 class="heading-2">Stimmen von unseren Projektpartner:innen</h2>
+      <p class="lead">Wähle eine Person aus oder wische zur nächsten Stimme.</p>
+    </div>
+
+    <div class="voices flex flex-col gap-6" data-voices>
+      <div class="flex items-center justify-between gap-6">
+      <!-- Personenauswahl -->
+      <nav aria-label="Stimmen auswählen" class="min-w-0">
+        <ul class="voice-tabs flex gap-3 overflow-x-auto">
+          {
+            slides.map((slide, i) => (
+              <li class="shrink-0">
+                <a
+                  href={`#stimme-${i + 1}`}
+                  class="voice-tab flex items-center gap-3 rounded-full py-1.5 ps-1.5 pe-4"
+                  data-voice-tab={i}
+                  aria-current={i === 0 ? 'true' : undefined}
+                >
+                  {slide.photo ? (
+                    <Picture
+                      src={slide.photo}
+                      alt=""
+                      width={40}
+                      height={40}
+                      densities={[1, 2]}
+                      fit="cover"
+                      position="top"
+                      formats={['avif', 'webp']}
+                      class="size-10 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span class="placeholder-photo flex size-10 items-center justify-center rounded-full">
+                      <Icon name="image" class="text-muted text-sm" />
+                    </span>
+                  )}
+                  <span class="flex flex-col leading-tight">
+                    <span class="font-semibold">{slide.name}</span>
+                    <span class="text-muted text-sm">{slide.country}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <!-- Pfeile und Zähler (brauchen JavaScript; ohne JS bleibt Wischen und die Personenauswahl) -->
+      <div class="hidden shrink-0 items-center gap-3 md:flex" data-voice-controls hidden>
+        <button type="button" class="voice-arrow" data-voice-prev aria-label="Vorherige Stimme">
+          <Icon name="chevron-left" />
+        </button>
+        <p class="text-muted min-w-16 text-center tabular-nums" aria-live="polite" data-voice-count>1 / {slides.length}</p>
+        <button type="button" class="voice-arrow" data-voice-next aria-label="Nächste Stimme">
+          <Icon name="chevron-right" />
+        </button>
+      </div>
+      </div>
+
+      <!-- Folien -->
+      <div class="relative">
+        <div class="voice-track flex items-start snap-x snap-mandatory gap-6 overflow-x-auto" data-voice-track tabindex="0" aria-label="Stimmen von unseren Projektpartner:innen">
+          {
+            slides.map((slide, i) => (
+              <article
+                id={`stimme-${i + 1}`}
+                class="bg-background-secondary grid w-[88%] shrink-0 snap-start gap-8 rounded-3xl p-6 md:w-full md:grid-cols-[14rem_minmax(0,1fr)] md:p-10 lg:gap-12"
+                aria-label={`${i + 1} von ${slides.length}: ${slide.name}`}
+              >
+                <div class="flex items-center gap-4 md:flex-col md:items-start">
+                  {slide.photo ? (
+                    <Picture
+                      src={slide.photo}
+                      alt={`Porträt von ${slide.name}`}
+                      width={224}
+                      height={280}
+                      densities={[1, 2]}
+                      fit="cover"
+                      position="top"
+                      quality={85}
+                      formats={['avif', 'webp']}
+                      class="aspect-4/5 w-24 shrink-0 rounded-2xl object-cover md:w-full md:max-w-56"
+                    />
+                  ) : (
+                    <div
+                      class="placeholder-photo flex aspect-4/5 w-24 shrink-0 items-center justify-center rounded-2xl md:w-full md:max-w-56"
+                      role="img"
+                      aria-label="Platzhalter für ein Foto"
+                    >
+                      <Icon name="image" class="text-muted text-4xl" />
+                    </div>
+                  )}
+                  <div class="flex flex-col gap-1">
+                    <p class="eyebrow">Stimme aus {from(slide.country)}</p>
+                    <h3 class="heading-3">{slide.name}</h3>
+                    <p class="text-muted">{slide.role}</p>
                   </div>
-                )}
-                <div class="flex flex-col gap-1">
-                  <h3 class="heading-3">
-                    {parts(voice.name).map((p) => (p.placeholder ? <span class="placeholder">{p.text}</span> : p.text))}
-                  </h3>
-                  <p class="text-muted">
-                    {parts(voice.role).map((p) => (p.placeholder ? <span class="placeholder">{p.text}</span> : p.text))}
-                  </p>
                 </div>
-              </div>
-              <!-- Die drei Fragen -->
-              <div class="flex max-w-(--container-prose) flex-col gap-8">
-                {voice.answers.map((answer) => (
-                  <div class="flex flex-col gap-3">
-                    <h4 class="heading-3 text-link">{answer.question}</h4>
-                    {answer.paragraphs.map((paragraph) => (
-                      <p class="text-lg">{paragraph}</p>
-                    ))}
-                  </div>
-                ))}
-                {voice.community && (
-                  <div class="flex flex-col gap-4">
-                    <h4 class="heading-3 text-link">Stimmen aus der Gemeinschaft</h4>
-                    {voice.community.map((c) => (
-                      <figure class="bg-background flex flex-col gap-3 rounded-2xl p-6">
-                        <blockquote class="text-lg">„{c.quote}“</blockquote>
-                        <figcaption class="text-muted font-medium">{c.by}</figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
-          ))}
+                <div class="flex max-w-(--container-prose) flex-col gap-8">
+                  {slide.answers.map((answer) => (
+                    <div class="flex flex-col gap-3">
+                      <h4 class="heading-3 text-link">{answer.question}</h4>
+                      {answer.paragraphs.map((paragraph) => (
+                        <p class="text-lg">{paragraph}</p>
+                      ))}
+                    </div>
+                  ))}
+                  {i < slides.length - 1 ? (
+                    <Button href={`#stimme-${i + 2}`} variant="secondary" icon="arrow-right" class="self-start" data-voice-jump={i + 1}>
+                      Weiter zu {slides[i + 1]!.name}
+                    </Button>
+                  ) : (
+                    <Button href="#stimme-1" variant="secondary" icon="chevron-left" class="self-start" data-voice-jump={0}>
+                      Zurück zur ersten Stimme
+                    </Button>
+                  )}
+                </div>
+              </article>
+            ))
+          }
         </div>
-      ))
-    }
+      </div>
+
+    </div>
   </Section>
 
   <!-- Was wir gemeinsam erreicht haben -->
@@ -366,6 +426,70 @@ const stats: { icon: IconName; value: string; label: string }[] = [
   </Section>
 </BaseLayout>
 
+<script>
+  // Slider der Stimmen: Pfeile, Zähler, aktive Person und Höhe der aktiven Folie.
+  // Ohne JavaScript bleibt die Folienleiste wischbar und die Personenauswahl springt per Anker.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-voices]')) {
+    const track = root.querySelector<HTMLElement>('[data-voice-track]')!;
+    const slides = [...track.children] as HTMLElement[];
+    const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-voice-tab]')];
+    const count = root.querySelector<HTMLElement>('[data-voice-count]')!;
+    const controls = root.querySelector<HTMLElement>('[data-voice-controls]')!;
+    controls.hidden = false;
+    let current = 0;
+    let settle = 0;
+
+    const fitHeight = () => (track.style.height = `${slides[current]!.offsetHeight}px`);
+    const setActive = (i: number) => {
+      current = i;
+      tabs.forEach((tab, j) => (j === i ? tab.setAttribute('aria-current', 'true') : tab.removeAttribute('aria-current')));
+      // Nur die Personenleiste seitlich verschieben, nie die ganze Seite.
+      const list = tabs[i]!.closest('ul')!;
+      list.scrollTo({ left: tabs[i]!.parentElement!.offsetLeft - list.offsetLeft - 16, behavior: 'smooth' });
+      count.textContent = `${i + 1} / ${slides.length}`;
+      fitHeight();
+    };
+    const go = (i: number) => {
+      const target = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[target]!.offsetLeft - slides[0]!.offsetLeft, behavior: 'smooth' });
+      // Wer am Ende einer langen Folie weiterklickt, landet am Anfang der nächsten.
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    track.addEventListener('scroll', () => {
+      const i = Math.round(track.scrollLeft / (slides[1] ? slides[1].offsetLeft - slides[0]!.offsetLeft : 1));
+      if (i !== current) {
+        setActive(i);
+        clearTimeout(settle);
+        settle = window.setTimeout(() => {
+          if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
+      }
+    }, { passive: true });
+    root.querySelector('[data-voice-prev]')!.addEventListener('click', () => go(current - 1));
+    root.querySelector('[data-voice-next]')!.addEventListener('click', () => go(current + 1));
+    tabs.forEach((tab, i) =>
+      tab.addEventListener('click', (event) => {
+        event.preventDefault();
+        go(i);
+      }),
+    );
+    root.querySelectorAll<HTMLAnchorElement>('[data-voice-jump]').forEach((link) =>
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        go(Number(link.dataset.voiceJump));
+      }),
+    );
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') go(current + 1);
+      if (event.key === 'ArrowLeft') go(current - 1);
+    });
+    const observer = new ResizeObserver(fitHeight);
+    slides.forEach((slide) => observer.observe(slide));
+    setActive(0);
+  }
+</script>
+
 <style>
   /* Platzhalter sichtbar markieren, bis die echten Inhalte da sind. */
   .placeholder {
@@ -378,5 +502,50 @@ const stats: { icon: IconName; value: string; label: string }[] = [
   .placeholder-card {
     border: 2px dashed color-mix(in oklab, var(--color-brand-orange) 60%, transparent);
     background: color-mix(in oklab, var(--color-brand-orange) 8%, transparent);
+  }
+
+  [data-voices],
+  .voice-track > article {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+  .voice-tabs {
+    scrollbar-width: none;
+  }
+  .voice-track {
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    transition: height 300ms ease;
+    scroll-padding-inline: 0;
+  }
+  .voice-track::-webkit-scrollbar {
+    display: none;
+  }
+  .voice-tab {
+    background: var(--background-secondary);
+    transition: background-color 150ms ease;
+  }
+  .voice-tab:hover {
+    background: color-mix(in oklab, var(--accent) 25%, var(--background-secondary));
+  }
+  .voice-tab[aria-current='true'] {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .voice-tab[aria-current='true'] .text-muted {
+    color: inherit;
+  }
+  .voice-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .voice-arrow:hover {
+    filter: brightness(0.95);
   }
 </style>
