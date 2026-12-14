@@ -20,6 +20,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { useTranslations } from '@/i18n';
 import { Picture } from 'astro:assets';
 import heroPhoto from '@/assets/danke2026/hero-aqqacube-gemeinschaft.jpg';
+import heroPhotoMobile from '@/assets/danke2026/hero-aqqacube-gemeinschaft-mobile.jpg';
 import elizabethPhoto from '@/assets/team/elizabeth-diego.jpg';
 import mackenziePhoto from '@/assets/danke2026/mackenzie-wena.jpg';
 import josephPhoto from '@/assets/danke2026/joseph-ssebunya.jpg';
@@ -200,6 +201,7 @@ const stats: { icon: IconName; value: string; label: string }[] = [
 >
   <HeroOverlay
     image={heroPhoto}
+    imageMobile={heroPhotoMobile}
     alt="Zwei Projektpartner in blauen WeWater-Shirts stehen vor einer Gruppe von Menschen unter einem Baum, daneben ein AQQAcube-Wasserfilter."
     size="large"
     objectPosition="bottom"
@@ -278,7 +280,8 @@ const stats: { icon: IconName; value: string; label: string }[] = [
                       alt={`Porträt von ${slide.name}`}
                       width={224}
                       height={280}
-                      densities={[1, 2]}
+                      widths={[192, 224, 448]}
+                      sizes="(min-width: 48rem) 14rem, 6rem"
                       fit="cover"
                       position="top"
                       quality={85}
