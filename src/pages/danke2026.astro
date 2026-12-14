@@ -24,6 +24,7 @@ import heroPhoto from '@/assets/danke2026/hero-aqqacube-gemeinschaft.jpg';
 import elizabethPhoto from '@/assets/team/elizabeth-diego.jpg';
 import mackenziePhoto from '@/assets/danke2026/mackenzie-wena.jpg';
 import josephPhoto from '@/assets/danke2026/joseph-ssebunya.jpg';
+import sangoPhoto from '@/assets/danke2026/sango-shila.jpg';
 import cardMotif from '@/assets/danke2026/weihnachtskarte-tanne.jpg';
 
 const t = useTranslations('de');
@@ -107,6 +108,7 @@ const countries: { country: string; voices: Voice[] }[] = [
       {
         name: 'Sango Shila',
         role: 'Direktor von À Portée de Mains',
+        photo: sangoPhoto,
         answers: [
           {
             question: CHANGED,
@@ -179,9 +181,9 @@ const from = (country: string) => (country === 'DR Kongo' ? 'der DR Kongo' : cou
 
 /** Kennzahlen für "Was wir gemeinsam erreicht haben". */
 const stats: { icon: IconName; value: string; label: string }[] = [
-  { icon: 'tint', value: '[Anzahl]', label: 'WeWater-Filter im Einsatz' },
-  { icon: 'shield-check', value: '7 Jahre', label: 'läuft unser ältester Filter, und er läuft immer noch' },
-  { icon: 'water-tank', value: '[Anzahl]', label: 'Regenwassertanks' },
+  { icon: 'tint', value: '140', label: 'WeWater-Filter im Einsatz' },
+  { icon: 'shield-check', value: 'vor 7 Jahren', label: 'starteten wir mit unserem ersten Projekt. Der Filter von damals läuft immer noch.' },
+  { icon: 'water-tank', value: '9 Projekte', label: 'mit Regenwassertanks, Dachrinnen und Wasserleitungen' },
 ];
 ---
 
@@ -194,10 +196,10 @@ const stats: { icon: IconName; value: string; label: string }[] = [
   <HeroOverlay
     image={heroPhoto}
     alt="Zwei Projektpartner in blauen WeWater-Shirts stehen vor einer Gruppe von Menschen unter einem Baum, daneben ein AQQAcube-Wasserfilter."
-    size="medium"
+    size="large"
+    objectPosition="bottom"
     width="xl"
     title="Danke, dass du dabei bist"
-    position="bottom"
   >
     <span slot="eyebrow" class="text-xl">Weihnachten 2026</span>
   </HeroOverlay>
@@ -254,16 +256,6 @@ const stats: { icon: IconName; value: string; label: string }[] = [
           }
         </ul>
       </nav>
-      <!-- Pfeile und Zähler (brauchen JavaScript; ohne JS bleibt Wischen und die Personenauswahl) -->
-      <div class="hidden shrink-0 items-center gap-3 md:flex" data-voice-controls hidden>
-        <button type="button" class="voice-arrow" data-voice-prev aria-label="Vorherige Stimme">
-          <Icon name="chevron-left" />
-        </button>
-        <p class="text-muted min-w-16 text-center tabular-nums" aria-live="polite" data-voice-count>1 / {slides.length}</p>
-        <button type="button" class="voice-arrow" data-voice-next aria-label="Nächste Stimme">
-          <Icon name="chevron-right" />
-        </button>
-      </div>
       </div>
 
       <!-- Folien -->
@@ -351,15 +343,8 @@ const stats: { icon: IconName; value: string; label: string }[] = [
     </ul>
     <div class="mx-auto flex max-w-(--container-prose) flex-col gap-4 text-lg">
       <p>
-        Aktuell sind <span class="placeholder">[Anzahl]</span> WeWater-Filter im Einsatz, Stand <span
-          class="placeholder">[Datum]</span
-        >. Unser ältester Filter in <span class="placeholder">[Standort]</span> läuft seit sieben Jahren, und er läuft immer noch.
-        Dazu kommen <span class="placeholder">[Anzahl]</span> Regenwassertanks, Stand <span class="placeholder">[Datum]</span>.
-      </p>
-      <p>
-        Möglich ist das, weil zweimal im Jahr jemand nach den Filtern sieht, sie prüft und wartet, und weil <strong
-          >Menschen wie du dranbleiben.</strong
-        >
+        Möglich machen das unsere tollen Kolleg:innen in den Ländern, die unsere Projekte langfristig und regelmäßig
+        überwachen – und <strong>Menschen wie du, die uns unterstützen.</strong>
       </p>
     </div>
   </Section>
@@ -375,7 +360,7 @@ const stats: { icon: IconName; value: string; label: string }[] = [
       class="mx-auto w-full max-w-72 mix-blend-multiply"
     />
     <div class="flex max-w-(--container-prose) flex-col gap-6">
-    <SectionHeading eyebrow="Unsere Weihnachtskarte" title="Ein Dank an frauottilie.de" />
+    <SectionHeading eyebrow="Unsere Weihnachtskarte" title="Danke an frauottilie.de" />
     <div class="flex flex-col gap-4 text-lg">
       <p>
         Das Motiv unserer Weihnachtskarte hat Andrea von frauottilie.de für uns gemalt, einem
@@ -383,7 +368,7 @@ const stats: { icon: IconName; value: string; label: string }[] = [
       </p>
       <p>
         Neben den vielfältigen Prints in ihrem Shop unterstützt uns das Team von Frau Ottilie auch mit dem Verkauf eines
-        A4-Prints, dessen Gewinn an uns geht! Du findest ihn{" "}
+        A4-Prints, bei dem der Gewinn an WeWater gespendet wird. Du findest ihn{" "}
         <a class="text-link underline" href="https://www.frauottilie.de/products/print-a4-wewater-spendenartikel">hier im Shop von Frau Ottilie</a>.
       </p>
     </div>
@@ -444,9 +429,6 @@ const stats: { icon: IconName; value: string; label: string }[] = [
     const track = root.querySelector<HTMLElement>('[data-voice-track]')!;
     const slides = [...track.children] as HTMLElement[];
     const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-voice-tab]')];
-    const count = root.querySelector<HTMLElement>('[data-voice-count]')!;
-    const controls = root.querySelector<HTMLElement>('[data-voice-controls]')!;
-    controls.hidden = false;
     let current = 0;
     let settle = 0;
 
@@ -457,7 +439,6 @@ const stats: { icon: IconName; value: string; label: string }[] = [
       // Nur die Personenleiste seitlich verschieben, nie die ganze Seite.
       const list = tabs[i]!.closest('ul')!;
       list.scrollTo({ left: tabs[i]!.parentElement!.offsetLeft - list.offsetLeft - 16, behavior: 'smooth' });
-      count.textContent = `${i + 1} / ${slides.length}`;
       fitHeight();
     };
     const go = (i: number) => {
@@ -477,8 +458,6 @@ const stats: { icon: IconName; value: string; label: string }[] = [
         }, 150);
       }
     }, { passive: true });
-    root.querySelector('[data-voice-prev]')!.addEventListener('click', () => go(current - 1));
-    root.querySelector('[data-voice-next]')!.addEventListener('click', () => go(current + 1));
     tabs.forEach((tab, i) =>
       tab.addEventListener('click', (event) => {
         event.preventDefault();
@@ -545,18 +524,5 @@ const stats: { icon: IconName; value: string; label: string }[] = [
   }
   .voice-tab[aria-current='true'] .text-muted {
     color: inherit;
-  }
-  .voice-arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 9999px;
-    background: var(--accent);
-    color: var(--accent-foreground);
-  }
-  .voice-arrow:hover {
-    filter: brightness(0.95);
   }
 </style>
