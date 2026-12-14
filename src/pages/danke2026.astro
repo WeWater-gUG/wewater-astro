@@ -5,8 +5,7 @@
  * WICHTIG: Die URL ist als QR-Code auf die Weihnachtskarten gedruckt. Datei nicht umbenennen
  * oder verschieben, und nicht nach src/pages/[...lang]/ verlegen.
  *
- * Noch ein PLATZHALTER: Alles in <Placeholder> wird durch echte Inhalte ersetzt (Fotos, Namen,
- * Antworten, Zahlen, Links). Die Seite steht in keinem Menü und ist noindex.
+ * Die Seite steht in keinem Menü und ist noindex.
  */
 import Icon from '@/components/ui/Icon.astro';
 import type { IconName } from '@/components/ui/icons';
@@ -126,7 +125,7 @@ const countries: { country: string; voices: Voice[] }[] = [
           {
             question: THANKS,
             paragraphs: [
-              'Wir ermutigen die Spender:innen, weiterhin Mittel zu mobilisieren, damit WeWater auch anderen bedürftigen Gemeinschaften helfen kann, nicht nur im Gebiet Fizi, sondern auch in anderen Provinzen der DR Kongo, die weiterhin unter dem Mangel an Trinkwasser leiden.',
+              'Wir hoffen, dass ihr weiter an unserer Seite bleibt, damit noch mehr Gemeinschaften in Fizi und in anderen Provinzen der DR Kongo Zugang zu sauberem Wasser bekommen.',
             ],
           },
         ],
@@ -194,7 +193,7 @@ const stats: { icon: IconName; value: string; label: string }[] = [
 ---
 
 <BaseLayout
-  title="Danke, dass du dabei bist"
+  title="Danke, dass du auch 2026 dabei warst"
   description="Ein Dankeschön von WeWater: Menschen aus Kenia, Uganda und der DR Kongo erzählen, was sauberes Wasser bei ihnen verändert."
   alternates={{ de: '/danke2026/' }}
   noindex
@@ -205,10 +204,8 @@ const stats: { icon: IconName; value: string; label: string }[] = [
     size="large"
     objectPosition="bottom"
     width="xl"
-    title="Danke, dass du dabei bist"
-  >
-    <span slot="eyebrow" class="text-xl">Weihnachten 2026</span>
-  </HeroOverlay>
+    title="Danke, dass du auch 2026 dabei warst"
+  />
 
   <div class="container-page pt-4 md:pt-6">
     <p class="lead max-w-3xl">Ohne dich gäbe es unsere Arbeit nicht. Doch ohne unsere Partner vor Ort auch nicht: Sie kümmern sich um die Filter, sind die Ansprechpartner für die Menschen, kennen ihre Gemeinschaften und sehen, was sich verändert. Wir lassen sie hier selbst zu Wort kommen.</p>
