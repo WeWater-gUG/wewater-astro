@@ -11,7 +11,7 @@
 import Icon from '@/components/ui/Icon.astro';
 import type { IconName } from '@/components/ui/icons';
 import Button from '@/components/ui/Button.astro';
-import PlainHeader from '@/components/ui/PlainHeader.astro';
+import HeroOverlay from '@/components/ui/HeroOverlay.astro';
 import Section from '@/components/ui/Section.astro';
 import SectionHeading from '@/components/pages/SectionHeading.astro';
 import LinkCard from '@/components/pages/LinkCard.astro';
@@ -20,6 +20,7 @@ import { CONTACT_EMAIL, SOCIAL } from '@/components/pages/links';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { useTranslations } from '@/i18n';
 import { Picture } from 'astro:assets';
+import heroPhoto from '@/assets/danke2026/hero-aqqacube-gemeinschaft.jpg';
 import elizabethPhoto from '@/assets/team/elizabeth-diego.jpg';
 import mackenziePhoto from '@/assets/danke2026/mackenzie-wena.jpg';
 import josephPhoto from '@/assets/danke2026/joseph-ssebunya.jpg';
@@ -190,10 +191,20 @@ const stats: { icon: IconName; value: string; label: string }[] = [
   alternates={{ de: '/danke2026/' }}
   noindex
 >
-  <PlainHeader lead="Ohne dich gäbe es unsere Arbeit nicht. Doch ohne unsere Partner vor Ort auch nicht: Sie kümmern sich um die Filter, sind die Ansprechpartner für die Menschen, kennen ihre Gemeinschaften und sehen, was sich verändert. Wir lassen sie hier selbst zu Wort kommen.">
+  <HeroOverlay
+    image={heroPhoto}
+    alt="Zwei Projektpartner in blauen WeWater-Shirts stehen vor einer Gruppe von Menschen unter einem Baum, daneben ein AQQAcube-Wasserfilter."
+    size="medium"
+    width="xl"
+    title="Danke, dass du dabei bist"
+    position="bottom"
+  >
     <span slot="eyebrow" class="text-xl">Weihnachten 2026</span>
-    <span slot="title" class="text-3xl">Danke, dass du dabei bist</span>
-  </PlainHeader>
+  </HeroOverlay>
+
+  <div class="container-page pt-4 md:pt-6">
+    <p class="lead max-w-3xl">Ohne dich gäbe es unsere Arbeit nicht. Doch ohne unsere Partner vor Ort auch nicht: Sie kümmern sich um die Filter, sind die Ansprechpartner für die Menschen, kennen ihre Gemeinschaften und sehen, was sich verändert. Wir lassen sie hier selbst zu Wort kommen.</p>
+  </div>
 
   <!-- Stimmen von vor Ort: eine Person pro Folie, wischen oder klicken -->
   <Section class="flex flex-col gap-8">
