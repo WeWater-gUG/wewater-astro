@@ -72,6 +72,11 @@ interface Props {
   photoOnPhones?: 'cover' | 'whole' | undefined;
   /** Eager, high-priority image loading. Default true. */
   priority?: boolean | undefined;
+  /**
+   * Encoder quality (1-100) for the photo. Default: Astro's default. Lower it for a detailed photo
+   * (foliage, crowds) whose phone file would otherwise slow down the Largest Contentful Paint.
+   */
+  quality?: number | undefined;
   class?: string | undefined;
 }
 
@@ -94,6 +99,7 @@ const {
   objectPosition = 'center',
   photoOnPhones = 'cover',
   priority = true,
+  quality,
   class: className,
 } = Astro.props;
 const wave = Astro.props.wave ?? !inset;
@@ -105,7 +111,7 @@ const WIDTHS = [480, 640, 750, 828, 1080, 1280, 1600, 1920, 2560];
 async function srcsets(src: ImageMetadata) {
   const widths = WIDTHS.filter((w) => w < src.width).concat(Math.min(src.width, 2560));
   const [avif, webp] = await Promise.all(
-    (['avif', 'webp'] as const).map((format) => getImage({ src, widths, format, sizes: '100vw' })),
+    (['avif', 'webp'] as const).map((format) => getImage({ src, widths, format, sizes: '100vw', quality })),
   );
   return { avif: avif!.srcSet.attribute, webp: webp!.srcSet.attribute };
 }

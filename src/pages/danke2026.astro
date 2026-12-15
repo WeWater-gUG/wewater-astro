@@ -1,0 +1,581 @@
+---
+/**
+ * Dankeseite für die Weihnachtskarte 2026: /danke2026/ (nur Deutsch).
+ *
+ * WICHTIG: Die URL ist als QR-Code auf die Weihnachtskarten gedruckt. Datei nicht umbenennen
+ * oder verschieben, und nicht nach src/pages/[...lang]/ verlegen.
+ *
+ * Die Seite steht in keinem Menü und ist noindex.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+import Button from '@/components/ui/Button.astro';
+import HeroOverlay from '@/components/ui/HeroOverlay.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/pages/SectionHeading.astro';
+import LinkCard from '@/components/pages/LinkCard.astro';
+import NewsletterForm from '@/components/pages/NewsletterForm.astro';
+import { CONTACT_EMAIL, SOCIAL } from '@/components/pages/links';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { useTranslations } from '@/i18n';
+import { Picture } from 'astro:assets';
+import heroPhoto from '@/assets/danke2026/hero-aqqacube-gemeinschaft.jpg';
+import heroPhotoMobile from '@/assets/danke2026/hero-aqqacube-gemeinschaft-mobile.jpg';
+import elizabethPhoto from '@/assets/team/elizabeth-diego.jpg';
+import mackenziePhoto from '@/assets/danke2026/mackenzie-wena.jpg';
+import josephPhoto from '@/assets/danke2026/joseph-ssebunya.jpg';
+import sangoPhoto from '@/assets/danke2026/sango-shila.jpg';
+import cardMotif from '@/assets/danke2026/weihnachtskarte-tanne.jpg';
+import giftImage from '@/assets/wp/2026/11/APM-IMAGES_86.jpg';
+
+const t = useTranslations('de');
+const newTab = t('nav.newTab');
+
+/**
+ * Stimmen von vor Ort, nach Land. Jede Person beantwortet dieselben drei Fragen; ein Absatz pro
+ * Eintrag in `answers`. `community` sind Zitate von Menschen aus der Gemeinschaft.
+ * Text in [eckigen Klammern] wird als Platzhalter markiert.
+ */
+type Voice = {
+  name: string;
+  role: string;
+  /** Foto aus src/assets; ohne Foto erscheint ein Platzhalter. */
+  photo?: ImageMetadata;
+  answers: { question: string; paragraphs: string[] }[];
+  community?: { quote: string; by: string }[];
+};
+const CHANGED = 'Was hat sich verändert?';
+const MOMENT = 'Ein Moment aus diesem Jahr';
+const THANKS = 'An die Spender:innen in Deutschland';
+
+const countries: { country: string; voices: Voice[] }[] = [
+  {
+    country: 'Kenia',
+    voices: [
+      {
+        name: 'Elizabeth Akinyi Diego',
+        role: 'Community Scout',
+        photo: elizabethPhoto,
+        answers: [
+          {
+            question: CHANGED,
+            paragraphs: [
+              'Die Hygiene hat sich verbessert, es gibt weniger Krankenhausbesuche wegen Krankheiten, die über das Wasser übertragen werden. Die Kinder haben auch mehr Zeit für Schule und Spiel. Früher mussten sie weite Wege gehen, um Wasser zu holen.',
+            ],
+          },
+          {
+            question: MOMENT,
+            paragraphs: [
+              'Ein fünfjähriges Kind zu sehen, das neugierig die einfache Wartung am Filter machen wollte und dafür WaterGuard hineingoss – natürlich unter Aufsicht. Das zeigt, dass die Kinder den Zugang zu sauberem, sicherem Wasser schätzen und dass die Filter nachhaltig wirken. Die Kinder interessieren sich dafür, die Familien und die Gemeinschaft übernehmen Verantwortung. Das gefilterte Wasser wird in der Gemeinschaft geteilt.',
+            ],
+          },
+          {
+            question: THANKS,
+            paragraphs: ['Wir sind sehr dankbar, denn die Filter haben für die Gemeinschaften viel Gutes bewirkt.'],
+          },
+        ],
+      },
+      {
+        name: 'Mackenzie Wena',
+        role: 'Projektmitarbeiter',
+        photo: mackenziePhoto,
+        answers: [
+          {
+            question: CHANGED,
+            paragraphs: [
+              'Früher kauften die meisten Familien Chlor, um ihr Wasser sauber zu machen. Seit die Wassertanks und Filter da sind, sparen sie dieses Geld, zum Beispiel in Sukumawiki, wo die Menschen früher auf Seen und Wasserlöcher angewiesen waren. Das Geld fließt jetzt in andere Bedürfnisse des Haushalts.',
+            ],
+          },
+          {
+            question: MOMENT,
+            paragraphs: [
+              'Zu sehen, wie Menschen aus Sukumawiki und Kabonyo davon profitieren, besonders Frauen und Kinder, hat mich sehr erfüllt. Mehr als 100 Haushalte nutzen dort die neuen Regenwassertanks mit zusammen 10.000 Litern. Sie kochen ihr Trinkwasser nicht mehr ab, holen kein schmutziges Wasser mehr aus Seen, Flüssen und Wasserlöchern und kaufen auch kein Trinkwasser mehr.',
+              'Besonders gefreut hat mich das Gesundheitszentrum Shinyalu, wo es drei Filter gibt: Schwangere trinken sauberes, sicheres Wasser, und Kinder und Kranke müssen kein Trinkwasser mehr kaufen oder mitbringen.',
+            ],
+          },
+          {
+            question: THANKS,
+            paragraphs: [
+              'Eure Unterstützung macht einen spürbaren Unterschied. Wasser ist Leben, und so hat WeWater Leben in die kenianischen Gemeinschaften gepumpt. Vielen, vielen Dank, Ahsanteni sana.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    country: 'DR Kongo',
+    voices: [
+      {
+        name: 'Sango Shila',
+        role: 'Direktor von À Portée de Mains',
+        photo: sangoPhoto,
+        answers: [
+          {
+            question: CHANGED,
+            paragraphs: [
+              'Vor dem Projekt hatten die Bewohner:innen dieser Gemeinschaft enorme Schwierigkeiten, an Trinkwasser zu kommen. Seit die Filter da sind, sind die Krankheitsfälle, die mit schmutzigen Händen zusammenhängen, an den Orten mit Filtern spürbar zurückgegangen.',
+              'Heute hat sich die Lage deutlich verändert. Die Haushalte kommen leichter an Trinkwasser. Die Frauen verbringen weniger Zeit mit dem Wasserholen und haben mehr Zeit für ihre Arbeit und ihre Familien. Die Kinder gewöhnen sich nach und nach bessere Hygiene an, vor allem das Händewaschen in den wichtigen Momenten. In den Schulen hat das verbesserte Regenwassersystem von À Portée de Mains zu einer saubereren Umgebung beigetragen, in der man besser lernen kann.',
+            ],
+          },
+          {
+            question: MOMENT,
+            paragraphs: [
+              'Was uns besonders bewegt und erleichtert hat: Die Frauen kommen vom Feld und trinken in großer Zahl Wasser aus dem Filter am Ende des Dorfes. Er steht an der Straße, die die meisten Bäuerinnen und Bauern auf dem Weg zu ihren Feldern nehmen. Für uns ist das ein Zeichen, dass das Projekt sein Ziel erreicht hat.',
+            ],
+          },
+          {
+            question: THANKS,
+            paragraphs: [
+              'Wir hoffen, dass ihr weiter an unserer Seite bleibt, damit noch mehr Gemeinschaften in Fizi und in anderen Provinzen der DR Kongo Zugang zu sauberem Wasser bekommen.',
+            ],
+          },
+        ],
+        // Vorerst ausgeblendet (Zitate aus der Gemeinschaft). Zum Einblenden die Kommentarzeichen entfernen.
+        // community: [
+        //   {
+        //     quote:
+        //       'Ich heiße Christine Walulenda, bin 32 Jahre alt und Mutter von drei Kindern. Lange hatten wir kein Trinkwasser, wenn wir zu den Feldern gehen wollten. Dank dieses Projekts steht jetzt ein Filter an der Stelle, an der der Weg zu den Feldern vorbeiführt. Seitdem finden wir ohne Schwierigkeiten Trinkwasser. Deshalb danken wir WeWater und APM, dass sie an uns Bäuerinnen und Bauern gedacht haben.',
+        //     by: 'Christine Walulenda',
+        //   },
+        //   {
+        //     quote:
+        //       'Manchmal haben wir Wasser aus ungeschützten Quellen genutzt, deshalb wurden unsere Kinder oft krank. Seit das Projekt da ist, haben wir Trinkwasser in der Nähe. Unsere Kinder lernen auch, sich die Hände mit Seife zu waschen. Unser Leben hat sich wirklich verändert.',
+        //     by: 'Therese Niyonkuru',
+        //   },
+        // ],
+      },
+    ],
+  },
+  {
+    country: 'Uganda',
+    voices: [
+      {
+        name: 'Joseph Ssebunya',
+        role: 'Community Scout',
+        photo: josephPhoto,
+        answers: [
+          {
+            question: CHANGED,
+            paragraphs: [
+              'Das Leben der Menschen hat sich wirklich verändert. Sie stecken sich nicht mehr mit den Krankheiten an, die über das Wasser übertragen werden und die sie früher hatten. Die weiten Wege, die sie früher für Trinkwasser zurücklegen mussten, belasten sie nicht mehr, und auch nicht der Brennstoff, den sie zum Abkochen des Trinkwassers brauchten. Das bisschen Geld, das sie so sparen, haben sie jetzt für andere dringende Bedürfnisse.',
+            ],
+          },
+          {
+            question: MOMENT,
+            paragraphs: [
+              'Der Tag im Juli, als ich zur routinemäßigen Wartung des Wasserfilters gefahren bin. Ich habe mir das trübe, verschmutzte Wasser aus dem Wasserbecken im Tal angesehen und dann das gefilterte Wasser aus dem WeWater-Filter. Das hat mich so stolz gemacht, dass wir das Leben dieser Menschen besser machen.',
+            ],
+          },
+          {
+            question: THANKS,
+            paragraphs: [
+              'Ich kann unseren lieben Unterstützer:innen nur ein langes Leben wünschen. Möge der liebe Gott euch und eure Familien behüten. Wir sind stolz auf euch, weil ihr es möglich macht, dass Menschen in Uganda in schwer erreichbaren Dörfern Zugang zu sauberem Wasser haben, denn jeder Mensch hat ein Recht auf sauberes Wasser. Vielen Dank und frohe Weihnachten euch allen!',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];
+
+/** Alle Stimmen als eine Folge von Folien. */
+const slides = countries.flatMap(({ country, voices }) => voices.map((voice) => ({ ...voice, country })));
+
+/** "Stimme aus Kenia", aber "Stimme aus der DR Kongo". */
+const from = (country: string) => (country === 'DR Kongo' ? 'der DR Kongo' : country);
+
+
+/** Wasserspenden zum Verschenken im WeWater-Shop (dieselben Produkte wie auf der Startseite). */
+const GIFT_AMOUNTS = [10, 25, 50, 100, 200];
+const giftUrl = (amount: number) => `https://shop.wewater.org/products/wasserspende-uber-${amount}-euro`;
+
+/** Kennzahlen für "Was wir gemeinsam erreicht haben". */
+const stats: { icon: IconName; value: string; label: string }[] = [
+  { icon: 'tint', value: '140', label: 'WeWater-Filter im Einsatz' },
+  { icon: 'shield-check', value: 'vor 7 Jahren', label: 'starteten wir mit unserem ersten Projekt. Der Filter von damals läuft immer noch.' },
+  { icon: 'water-tank', value: '9 Projekte', label: 'mit Regenwassertanks, Dachrinnen und Wasserleitungen' },
+];
+---
+
+<BaseLayout
+  title="Danke, dass du auch 2026 dabei warst"
+  description="Ein Dankeschön von WeWater: Menschen aus Kenia, Uganda und der DR Kongo erzählen, was sauberes Wasser bei ihnen verändert."
+  alternates={{ de: '/danke2026/' }}
+  noindex
+>
+  <HeroOverlay
+    image={heroPhoto}
+    imageMobile={heroPhotoMobile}
+    quality={35}
+    alt="Zwei Projektpartner in blauen WeWater-Shirts stehen vor einer Gruppe von Menschen unter einem Baum, daneben ein AQQAcube-Wasserfilter."
+    size="large"
+    objectPosition="bottom"
+    width="xl"
+    title="Danke, dass du auch 2026 dabei warst"
+  />
+
+  <div class="container-page pt-4 md:pt-6">
+    <p class="lead max-w-3xl">Ohne dich gäbe es unsere Arbeit nicht. Doch ohne unsere Partner vor Ort auch nicht: Sie kümmern sich um die Filter, sind die Ansprechpartner für die Menschen, kennen ihre Gemeinschaften und sehen, was sich verändert. Wir lassen sie hier selbst zu Wort kommen.</p>
+  </div>
+
+  <!-- Stimmen von vor Ort: eine Person pro Folie, wischen oder klicken -->
+  <Section class="flex flex-col gap-8">
+    <div class="flex flex-col gap-2">
+      <h2 class="heading-2">Stimmen von unseren Projektpartner:innen</h2>
+      <p class="lead">Wähle eine Person aus oder wische zur nächsten Stimme.</p>
+    </div>
+
+    <div class="voices flex flex-col gap-6" data-voices>
+      <div class="flex items-center justify-between gap-6">
+      <!-- Personenauswahl -->
+      <nav aria-label="Stimmen auswählen" class="min-w-0">
+        <ul class="voice-tabs flex gap-3 overflow-x-auto">
+          {
+            slides.map((slide, i) => (
+              <li class="shrink-0">
+                <a
+                  href={`#stimme-${i + 1}`}
+                  class="voice-tab flex items-center gap-3 rounded-full py-1.5 ps-1.5 pe-4"
+                  data-voice-tab={i}
+                  aria-current={i === 0 ? 'true' : undefined}
+                >
+                  {slide.photo ? (
+                    <Picture
+                      src={slide.photo}
+                      alt=""
+                      width={40}
+                      height={40}
+                      densities={[1, 2]}
+                      fit="cover"
+                      position="top"
+                      formats={['avif', 'webp']}
+                      class="size-10 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span class="placeholder-photo flex size-10 items-center justify-center rounded-full">
+                      <Icon name="image" class="text-muted text-sm" />
+                    </span>
+                  )}
+                  <span class="flex flex-col leading-tight">
+                    <span class="font-semibold">{slide.name}</span>
+                    <span class="text-muted text-sm">{slide.country}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      </div>
+
+      <!-- Folien -->
+      <div class="relative">
+        <div class="voice-track flex items-start snap-x snap-mandatory gap-6 overflow-x-auto" data-voice-track tabindex="0" aria-label="Stimmen von unseren Projektpartner:innen">
+          {
+            slides.map((slide, i) => (
+              <article
+                id={`stimme-${i + 1}`}
+                class="bg-background-secondary grid w-[88%] shrink-0 snap-start gap-8 rounded-3xl p-6 md:w-full md:grid-cols-[14rem_minmax(0,1fr)] md:p-10 lg:gap-12"
+                aria-label={`${i + 1} von ${slides.length}: ${slide.name}`}
+              >
+                <div class="flex items-center gap-4 md:flex-col md:items-start">
+                  {slide.photo ? (
+                    <Picture
+                      src={slide.photo}
+                      alt={`Porträt von ${slide.name}`}
+                      width={224}
+                      height={280}
+                      widths={[192, 224, 448]}
+                      sizes="(min-width: 48rem) 14rem, 6rem"
+                      fit="cover"
+                      position="top"
+                      quality={60}
+                      formats={['avif', 'webp']}
+                      class="aspect-4/5 w-24 shrink-0 rounded-2xl object-cover md:w-full md:max-w-56"
+                    />
+                  ) : (
+                    <div
+                      class="placeholder-photo flex aspect-4/5 w-24 shrink-0 items-center justify-center rounded-2xl md:w-full md:max-w-56"
+                      role="img"
+                      aria-label="Platzhalter für ein Foto"
+                    >
+                      <Icon name="image" class="text-muted text-4xl" />
+                    </div>
+                  )}
+                  <div class="flex flex-col gap-1">
+                    <p class="eyebrow">Stimme aus {from(slide.country)}</p>
+                    <h3 class="heading-3">{slide.name}</h3>
+                    <p class="text-muted">{slide.role}</p>
+                  </div>
+                </div>
+                <div class="flex max-w-(--container-prose) flex-col gap-8">
+                  {slide.answers.map((answer) => (
+                    <div class="flex flex-col gap-3">
+                      <h4 class="heading-3 text-link">{answer.question}</h4>
+                      {answer.paragraphs.map((paragraph) => (
+                        <p class="text-lg">{paragraph}</p>
+                      ))}
+                    </div>
+                  ))}
+                  {i < slides.length - 1 ? (
+                    <Button href={`#stimme-${i + 2}`} variant="secondary" icon="arrow-right" class="self-start" data-voice-jump={i + 1}>
+                      Weiter zu {slides[i + 1]!.name}
+                    </Button>
+                  ) : (
+                    <Button href="#stimme-1" variant="secondary" icon="chevron-left" class="self-start" data-voice-jump={0}>
+                      Zurück zur ersten Stimme
+                    </Button>
+                  )}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- Was wir gemeinsam erreicht haben -->
+  <Section muted class="flex flex-col gap-10">
+    <SectionHeading title="Was wir gemeinsam erreicht haben" align="center" />
+    <ul class="grid gap-6 sm:grid-cols-3">
+      {
+        stats.map((stat) => (
+          <li class="bg-background shadow-surface flex flex-col items-center gap-3 rounded-3xl p-6 text-center">
+            <Icon name={stat.icon} class="text-link text-3xl" />
+            <p class="heading-2">
+              {stat.value.startsWith('[') ? <span class="placeholder">{stat.value}</span> : stat.value}
+            </p>
+            <p class="text-muted">{stat.label}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mx-auto flex max-w-(--container-prose) flex-col gap-4 text-lg">
+      <p>
+        Möglich machen das unsere tollen Kolleg:innen in den Ländern, die unsere Projekte langfristig und regelmäßig
+        überwachen – und <strong>Menschen wie du, die uns unterstützen.</strong>
+      </p>
+    </div>
+  </Section>
+
+  <!-- Dank an frauottilie.de -->
+  <Section class="grid items-center gap-10 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
+    <Picture
+      src={cardMotif}
+      alt="Motiv unserer Weihnachtskarte: eine gemalte Tanne in einem Wassereimer, darüber gelbe Sterne, darunter „Frohes Fest“"
+      widths={[288, 512, 576]}
+      sizes="18rem"
+      formats={['avif', 'webp']}
+      quality={60}
+      class="mx-auto w-full max-w-72 mix-blend-multiply"
+    />
+    <div class="flex max-w-(--container-prose) flex-col gap-6">
+    <SectionHeading eyebrow="Unsere Weihnachtskarte" title="Danke an frauottilie.de" />
+    <div class="flex flex-col gap-4 text-lg">
+      <p>
+        Das Motiv unserer Weihnachtskarte hat Andrea von frauottilie.de für uns gemalt, einem
+        Studio für nachhaltiges Papierdesign. Danke für die schöne Gestaltung und die treue Unterstützung!
+      </p>
+      <p>
+        Neben den vielfältigen Prints in ihrem Shop unterstützt uns das Team von Frau Ottilie auch mit dem Verkauf eines
+        A4-Prints, bei dem der Gewinn an WeWater gespendet wird. Du findest ihn{" "}
+        <a class="text-link underline" href="https://www.frauottilie.de/products/print-a4-wewater-spendenartikel">hier im Shop von Frau Ottilie</a>.
+      </p>
+    </div>
+    </div>
+  </Section>
+
+  <!-- Schreib uns + Auf dem Laufenden bleiben -->
+  <Section muted class="grid gap-12 md:grid-cols-2">
+    <div class="flex flex-col gap-5">
+      <SectionHeading title="Schreib uns" />
+      <p class="text-lg">
+        Hat dir unsere Weihnachtskarte gefallen? Wir freuen uns über jede Nachricht von dir, ob Gruß, Frage oder ein Satz dazu,
+        warum du dabei bist. Wir antworten dir persönlich.
+      </p>
+      <p class="text-lg">
+        Bist du monatliche:r Spender:in und hast unsere Weihnachtskarte nicht erhalten? Wahrscheinlich haben wir deine Daten
+        nicht. Melde dich bei uns, wir nehmen dich gerne mit auf.
+      </p>
+      <LinkCard href={`mailto:${CONTACT_EMAIL}`} icon="mail" title="E-Mail an uns" text={CONTACT_EMAIL} class="w-full max-w-sm" />
+    </div>
+    <div class="flex flex-col gap-5">
+      <SectionHeading title="Auf dem Laufenden bleiben" />
+      <p class="text-lg">Neuigkeiten aus den Projekten gibt es in unserem Newsletter.</p>
+      <NewsletterForm locale="de" id="danke-newsletter" />
+      <div class="grid gap-4 sm:grid-cols-2">
+        <LinkCard
+          href={SOCIAL.instagram}
+          icon="instagram"
+          title="Instagram"
+          text="@wewater_org"
+          external
+          newTabLabel={newTab}
+        />
+        <LinkCard
+          href={SOCIAL.linkedin}
+          icon="linkedin"
+          title="LinkedIn"
+          text="WeWater gemeinnützige UG"
+          external
+          newTabLabel={newTab}
+        />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Wasserspende verschenken (Shop) -->
+  <Section class="grid items-center gap-10 md:grid-cols-2 lg:gap-16" aria-labelledby="danke-wasserspende">
+    <Picture
+      src={giftImage}
+      alt="Fröhliche Kinder und Erwachsene klatschen und jubeln neben einem blauen AQQAcube-Wasserfilter."
+      widths={[480, 720, 960, 1440]}
+      sizes="(min-width: 75rem) 36rem, (min-width: 48rem) 50vw, 100vw"
+      formats={['avif', 'webp']}
+      class="aspect-4/3 w-full rounded-3xl object-cover"
+    />
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-3">
+        <p class="eyebrow">Last-Minute-Geschenk</p>
+        <h2 id="danke-wasserspende" class="heading-2">Schenke eine Wasserspende zu Weihnachten</h2>
+      </div>
+      <div class="flex flex-col gap-4 text-lg">
+        <p>
+          Widme unsere personalisierte Wasserspende deinen Lieblingsmenschen: Du bekommst die Wasserspende als Karte
+          zum Selbstausdrucken innerhalb von 24 Stunden. Ideal als sinnvolles Last-Minute-Geschenk – Gutes tun und Wasser
+          spenden!
+        </p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p id="danke-wasserspende-betrag" class="text-sm font-semibold tracking-wide uppercase">Spendenhöhe wählen</p>
+        <ul class="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" aria-labelledby="danke-wasserspende-betrag">
+          {
+            GIFT_AMOUNTS.map((amount) => (
+              <li>
+                <Button href={giftUrl(amount)} variant="secondary" class="w-full px-0 whitespace-nowrap sm:w-auto sm:px-4">
+                  <span class="sr-only">Wasserspende über </span>
+                  {amount} €
+                </Button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Dauerhaft unterstützen -->
+  <Section muted class="flex flex-col items-center gap-6 text-center">
+    <h2 class="heading-2 max-w-2xl">Du möchtest uns dauerhaft unterstützen?</h2>
+    <p class="text-lg">Alle Infos dazu findest du auf unserer Spendenseite.</p>
+    <Button href="/spenden/" icon="arrow-right" size="lg">Jetzt dauerhaft unterstützen</Button>
+  </Section>
+</BaseLayout>
+
+<script>
+  // Slider der Stimmen: Pfeile, Zähler, aktive Person und Höhe der aktiven Folie.
+  // Ohne JavaScript bleibt die Folienleiste wischbar und die Personenauswahl springt per Anker.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-voices]')) {
+    const track = root.querySelector<HTMLElement>('[data-voice-track]')!;
+    const slides = [...track.children] as HTMLElement[];
+    const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-voice-tab]')];
+    let current = 0;
+    let settle = 0;
+
+    const fitHeight = () => (track.style.height = `${slides[current]!.offsetHeight}px`);
+    const setActive = (i: number) => {
+      current = i;
+      tabs.forEach((tab, j) => (j === i ? tab.setAttribute('aria-current', 'true') : tab.removeAttribute('aria-current')));
+      // Nur die Personenleiste seitlich verschieben, nie die ganze Seite.
+      const list = tabs[i]!.closest('ul')!;
+      list.scrollTo({ left: tabs[i]!.parentElement!.offsetLeft - list.offsetLeft - 16, behavior: 'smooth' });
+      fitHeight();
+    };
+    const go = (i: number) => {
+      const target = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[target]!.offsetLeft - slides[0]!.offsetLeft, behavior: 'smooth' });
+      // Wer am Ende einer langen Folie weiterklickt, landet am Anfang der nächsten.
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    track.addEventListener('scroll', () => {
+      const i = Math.round(track.scrollLeft / (slides[1] ? slides[1].offsetLeft - slides[0]!.offsetLeft : 1));
+      if (i !== current) {
+        setActive(i);
+        clearTimeout(settle);
+        settle = window.setTimeout(() => {
+          if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
+      }
+    }, { passive: true });
+    tabs.forEach((tab, i) =>
+      tab.addEventListener('click', (event) => {
+        event.preventDefault();
+        go(i);
+      }),
+    );
+    root.querySelectorAll<HTMLAnchorElement>('[data-voice-jump]').forEach((link) =>
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        go(Number(link.dataset.voiceJump));
+      }),
+    );
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') go(current + 1);
+      if (event.key === 'ArrowLeft') go(current - 1);
+    });
+    const observer = new ResizeObserver(fitHeight);
+    slides.forEach((slide) => observer.observe(slide));
+    setActive(0);
+  }
+</script>
+
+<style>
+  /* Platzhalter sichtbar markieren, bis die echten Inhalte da sind. */
+  .placeholder {
+    border-radius: var(--radius-sm, 0.25rem);
+    background: color-mix(in oklab, var(--color-brand-orange) 22%, transparent);
+    padding-inline: 0.25em;
+    box-decoration-break: clone;
+  }
+  .placeholder-photo,
+  .placeholder-card {
+    border: 2px dashed color-mix(in oklab, var(--color-brand-orange) 60%, transparent);
+    background: color-mix(in oklab, var(--color-brand-orange) 8%, transparent);
+  }
+
+  [data-voices],
+  .voice-track > article {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+  .voice-tabs {
+    scrollbar-width: none;
+  }
+  .voice-track {
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    transition: height 300ms ease;
+    scroll-padding-inline: 0;
+  }
+  .voice-track::-webkit-scrollbar {
+    display: none;
+  }
+  .voice-tab {
+    background: var(--background-secondary);
+    transition: background-color 150ms ease;
+  }
+  .voice-tab:hover {
+    background: color-mix(in oklab, var(--accent) 25%, var(--background-secondary));
+  }
+  .voice-tab[aria-current='true'] {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .voice-tab[aria-current='true'] .text-muted {
+    color: inherit;
+  }
+</style>
