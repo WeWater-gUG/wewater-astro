@@ -290,7 +290,7 @@ const stats: { icon: IconName; value: string; label: string }[] = [
                       sizes="(min-width: 48rem) 14rem, 6rem"
                       fit="cover"
                       position="top"
-                      quality={85}
+                      quality={60}
                       formats={['avif', 'webp']}
                       class="aspect-4/5 w-24 shrink-0 rounded-2xl object-cover md:w-full md:max-w-56"
                     />
@@ -366,9 +366,10 @@ const stats: { icon: IconName; value: string; label: string }[] = [
     <Picture
       src={cardMotif}
       alt="Motiv unserer Weihnachtskarte: eine gemalte Tanne in einem Wassereimer, darüber gelbe Sterne, darunter „Frohes Fest“"
-      widths={[288, 576]}
-      sizes="(min-width: 48rem) 18rem, 100vw"
+      widths={[288, 512, 576]}
+      sizes="18rem"
       formats={['avif', 'webp']}
+      quality={60}
       class="mx-auto w-full max-w-72 mix-blend-multiply"
     />
     <div class="flex max-w-(--container-prose) flex-col gap-6">

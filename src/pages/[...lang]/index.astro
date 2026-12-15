@@ -107,10 +107,10 @@ const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR',
           <Picture
             src={dankeImage}
             alt=""
-            widths={[400, 640, 960]}
-            sizes="(min-width: 75rem) 30rem, (min-width: 48rem) 40vw, 100vw"
+            widths={[360, 540, 720, 960]}
+            sizes="(min-width: 75rem) 30rem, (min-width: 48rem) 40vw, calc(100vw - 2rem)"
             formats={['avif', 'webp']}
-            quality={45}
+            quality={35}
             class="aspect-16/9 size-full object-cover object-bottom md:aspect-auto"
           />
           <div class="flex flex-col items-start justify-center gap-4 p-6 md:p-10">
