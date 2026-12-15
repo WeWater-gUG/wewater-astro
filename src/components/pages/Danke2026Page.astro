@@ -1,0 +1,417 @@
+---
+/**
+ * Dankeseite für die Weihnachtskarte 2026 in einer Sprache. Eingebunden von
+ * src/pages/danke2026.astro (Deutsch, die URL steht als QR-Code auf den Karten),
+ * src/pages/en/danke2026.astro und src/pages/fr/danke2026.astro.
+ * Alle Texte stehen in src/data/danke2026.ts.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import HeroOverlay from '@/components/ui/HeroOverlay.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/pages/SectionHeading.astro';
+import LinkCard from '@/components/pages/LinkCard.astro';
+import NewsletterForm from '@/components/pages/NewsletterForm.astro';
+import { CONTACT_EMAIL, SOCIAL } from '@/components/pages/links';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { localizePath, useTranslations, type Locale } from '@/i18n';
+import { COUNTRIES, QUESTIONS, STATS, TEXT, VOICES } from '@/data/danke2026';
+import { Picture } from 'astro:assets';
+import heroPhoto from '@/assets/danke2026/hero-aqqacube-gemeinschaft.jpg';
+import heroPhotoMobile from '@/assets/danke2026/hero-aqqacube-gemeinschaft-mobile.jpg';
+import cardMotif from '@/assets/danke2026/weihnachtskarte-tanne.jpg';
+import giftImage from '@/assets/wp/2026/11/APM-IMAGES_86.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const newTab = t('nav.newTab');
+const x = TEXT[locale];
+const questions = QUESTIONS[locale];
+
+/** Alle Stimmen als eine Folge von Folien. */
+const slides = VOICES.map((voice) => ({
+  name: voice.name,
+  photo: voice.photo,
+  role: voice.role[locale],
+  country: COUNTRIES[voice.country].name[locale],
+  voiceFrom: COUNTRIES[voice.country].voiceFrom[locale],
+  answers: voice.answers[locale].map((paragraphs, i) => ({ question: questions[i]!, paragraphs })),
+}));
+
+/** Wasserspenden zum Verschenken im WeWater-Shop (dieselben Produkte wie auf der Startseite). */
+const GIFT_AMOUNTS = [10, 25, 50, 100, 200];
+const giftUrl = (amount: number) => `https://shop.wewater.org/products/wasserspende-uber-${amount}-euro`;
+const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+
+const stats = STATS.map((stat) => ({ icon: stat.icon, value: stat.value[locale], label: stat.label[locale] }));
+---
+
+<BaseLayout
+  title={x.title}
+  description={x.description}
+  alternates={{ de: '/danke2026/', en: '/en/danke2026/', fr: '/fr/danke2026/' }}
+  noindex
+>
+  <HeroOverlay
+    image={heroPhoto}
+    imageMobile={heroPhotoMobile}
+    quality={35}
+    alt={x.heroAlt}
+    size="large"
+    objectPosition="bottom"
+    width="xl"
+    title={x.title}
+  />
+
+  <div class="container-page pt-4 md:pt-6">
+    <p class="lead max-w-3xl">{x.intro}</p>
+  </div>
+
+  <!-- Stimmen von vor Ort: eine Person pro Folie, wischen oder klicken -->
+  <Section class="flex flex-col gap-8">
+    <div class="flex flex-col gap-2">
+      <h2 class="heading-2">{x.voicesTitle}</h2>
+      <p class="lead">{x.voicesLead}</p>
+    </div>
+
+    <div class="voices flex flex-col gap-6" data-voices>
+      <div class="flex items-center justify-between gap-6">
+      <!-- Personenauswahl -->
+      <nav aria-label={x.voicesNav} class="min-w-0">
+        <ul class="voice-tabs flex gap-3 overflow-x-auto">
+          {
+            slides.map((slide, i) => (
+              <li class="shrink-0">
+                <a
+                  href={`#stimme-${i + 1}`}
+                  class="voice-tab flex items-center gap-3 rounded-full py-1.5 ps-1.5 pe-4"
+                  data-voice-tab={i}
+                  aria-current={i === 0 ? 'true' : undefined}
+                >
+                  {slide.photo ? (
+                    <Picture
+                      src={slide.photo}
+                      alt=""
+                      width={40}
+                      height={40}
+                      densities={[1, 2]}
+                      fit="cover"
+                      position="top"
+                      formats={['avif', 'webp']}
+                      class="size-10 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span class="placeholder-photo flex size-10 items-center justify-center rounded-full">
+                      <Icon name="image" class="text-muted text-sm" />
+                    </span>
+                  )}
+                  <span class="flex flex-col leading-tight">
+                    <span class="font-semibold">{slide.name}</span>
+                    <span class="text-muted text-sm">{slide.country}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      </div>
+
+      <!-- Folien -->
+      <div class="relative">
+        <div class="voice-track flex items-start snap-x snap-mandatory gap-6 overflow-x-auto" data-voice-track tabindex="0" aria-label={x.voicesTitle}>
+          {
+            slides.map((slide, i) => (
+              <article
+                id={`stimme-${i + 1}`}
+                class="bg-background-secondary grid w-[88%] shrink-0 snap-start gap-8 rounded-3xl p-6 md:w-full md:grid-cols-[14rem_minmax(0,1fr)] md:p-10 lg:gap-12"
+                aria-label={x.slideLabel(i + 1, slides.length, slide.name)}
+              >
+                <div class="flex items-center gap-4 md:flex-col md:items-start">
+                  {slide.photo ? (
+                    <Picture
+                      src={slide.photo}
+                      alt={x.portraitAlt(slide.name)}
+                      width={224}
+                      height={280}
+                      widths={[192, 224, 448]}
+                      sizes="(min-width: 48rem) 14rem, 6rem"
+                      fit="cover"
+                      position="top"
+                      quality={60}
+                      formats={['avif', 'webp']}
+                      class="aspect-4/5 w-24 shrink-0 rounded-2xl object-cover md:w-full md:max-w-56"
+                    />
+                  ) : (
+                    <div
+                      class="placeholder-photo flex aspect-4/5 w-24 shrink-0 items-center justify-center rounded-2xl md:w-full md:max-w-56"
+                      role="img"
+                      aria-label={x.photoPlaceholder}
+                    >
+                      <Icon name="image" class="text-muted text-4xl" />
+                    </div>
+                  )}
+                  <div class="flex flex-col gap-1">
+                    <p class="eyebrow">{slide.voiceFrom}</p>
+                    <h3 class="heading-3">{slide.name}</h3>
+                    <p class="text-muted">{slide.role}</p>
+                  </div>
+                </div>
+                <div class="flex max-w-(--container-prose) flex-col gap-8">
+                  {slide.answers.map((answer) => (
+                    <div class="flex flex-col gap-3">
+                      <h4 class="heading-3 text-link">{answer.question}</h4>
+                      {answer.paragraphs.map((paragraph) => (
+                        <p class="text-lg">{paragraph}</p>
+                      ))}
+                    </div>
+                  ))}
+                  {i < slides.length - 1 ? (
+                    <Button href={`#stimme-${i + 2}`} variant="secondary" icon="arrow-right" class="self-start" data-voice-jump={i + 1}>
+                      {x.next(slides[i + 1]!.name)}
+                    </Button>
+                  ) : (
+                    <Button href="#stimme-1" variant="secondary" icon="chevron-left" class="self-start" data-voice-jump={0}>
+                      {x.backToFirst}
+                    </Button>
+                  )}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- Was wir gemeinsam erreicht haben -->
+  <Section muted class="flex flex-col gap-10">
+    <SectionHeading title={x.statsTitle} align="center" />
+    <ul class="grid gap-6 sm:grid-cols-3">
+      {
+        stats.map((stat) => (
+          <li class="bg-background shadow-surface flex flex-col items-center gap-3 rounded-3xl p-6 text-center">
+            <Icon name={stat.icon} class="text-link text-3xl" />
+            <p class="heading-2">
+              {stat.value.startsWith('[') ? <span class="placeholder">{stat.value}</span> : stat.value}
+            </p>
+            <p class="text-muted">{stat.label}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mx-auto flex max-w-(--container-prose) flex-col gap-4 text-lg">
+      <p>{x.statsText} <strong>{x.statsTextStrong}</strong></p>
+    </div>
+  </Section>
+
+  <!-- Dank an frauottilie.de -->
+  <Section class="grid items-center gap-10 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-16">
+    <Picture
+      src={cardMotif}
+      alt={x.cardAlt}
+      widths={[288, 512, 576]}
+      sizes="18rem"
+      formats={['avif', 'webp']}
+      quality={60}
+      class="mx-auto w-full max-w-72 mix-blend-multiply"
+    />
+    <div class="flex max-w-(--container-prose) flex-col gap-6">
+    <SectionHeading eyebrow={x.cardEyebrow} title={x.cardTitle} />
+    <div class="flex flex-col gap-4 text-lg">
+      <p>{x.cardText}</p>
+      <p>
+        {x.cardPrint}{' '}
+        <a class="text-link underline" href="https://www.frauottilie.de/products/print-a4-wewater-spendenartikel">{x.cardPrintLink}</a>.
+      </p>
+    </div>
+    </div>
+  </Section>
+
+  <!-- Schreib uns + Auf dem Laufenden bleiben -->
+  <Section muted class="grid gap-12 md:grid-cols-2">
+    <div class="flex flex-col gap-5">
+      <SectionHeading title={x.contactTitle} />
+      <p class="text-lg">{x.contactText}</p>
+      <p class="text-lg">{x.contactMissingCard}</p>
+      <LinkCard href={`mailto:${CONTACT_EMAIL}`} icon="mail" title={x.contactEmail} text={CONTACT_EMAIL} class="w-full max-w-sm" />
+    </div>
+    <div class="flex flex-col gap-5">
+      <SectionHeading title={x.newsTitle} />
+      <p class="text-lg">{x.newsText}</p>
+      <NewsletterForm locale={locale} id="danke-newsletter" />
+      <div class="grid gap-4 sm:grid-cols-2">
+        <LinkCard
+          href={SOCIAL.instagram}
+          icon="instagram"
+          title="Instagram"
+          text="@wewater_org"
+          external
+          newTabLabel={newTab}
+        />
+        <LinkCard
+          href={SOCIAL.linkedin}
+          icon="linkedin"
+          title="LinkedIn"
+          text="WeWater gemeinnützige UG"
+          external
+          newTabLabel={newTab}
+        />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Wasserspende verschenken (Shop) -->
+  <Section class="grid items-center gap-10 md:grid-cols-2 lg:gap-16" aria-labelledby="danke-wasserspende">
+    <Picture
+      src={giftImage}
+      alt={x.giftAlt}
+      widths={[480, 720, 960, 1440]}
+      sizes="(min-width: 75rem) 36rem, (min-width: 48rem) 50vw, 100vw"
+      formats={['avif', 'webp']}
+      class="aspect-4/3 w-full rounded-3xl object-cover"
+    />
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-3">
+        <p class="eyebrow">{x.giftEyebrow}</p>
+        <h2 id="danke-wasserspende" class="heading-2">{x.giftTitle}</h2>
+      </div>
+      <div class="flex flex-col gap-4 text-lg">
+        <p>{x.giftText}</p>
+        {x.giftShopNote && <p class="text-muted text-base">{x.giftShopNote}</p>}
+      </div>
+      <div class="flex flex-col gap-3">
+        <p id="danke-wasserspende-betrag" class="text-sm font-semibold tracking-wide uppercase">{x.giftAmount}</p>
+        <ul class="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" aria-labelledby="danke-wasserspende-betrag">
+          {
+            GIFT_AMOUNTS.map((amount) => (
+              <li>
+                <Button href={giftUrl(amount)} variant="secondary" class="w-full px-0 whitespace-nowrap sm:w-auto sm:px-4">
+                  <span class="sr-only">{x.giftAmountPrefix}</span>
+                  {euro.format(amount)}
+                </Button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Dauerhaft unterstützen -->
+  <Section muted class="flex flex-col items-center gap-6 text-center">
+    <h2 class="heading-2 max-w-2xl">{x.supportTitle}</h2>
+    <p class="text-lg">{x.supportText}</p>
+    <Button href={localizePath('/spenden/', locale)} icon="arrow-right" size="lg">{x.supportCta}</Button>
+  </Section>
+</BaseLayout>
+
+<script>
+  // Slider der Stimmen: Pfeile, Zähler, aktive Person und Höhe der aktiven Folie.
+  // Ohne JavaScript bleibt die Folienleiste wischbar und die Personenauswahl springt per Anker.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-voices]')) {
+    const track = root.querySelector<HTMLElement>('[data-voice-track]')!;
+    const slides = [...track.children] as HTMLElement[];
+    const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-voice-tab]')];
+    let current = 0;
+    let settle = 0;
+
+    const fitHeight = () => (track.style.height = `${slides[current]!.offsetHeight}px`);
+    const setActive = (i: number) => {
+      current = i;
+      tabs.forEach((tab, j) => (j === i ? tab.setAttribute('aria-current', 'true') : tab.removeAttribute('aria-current')));
+      // Nur die Personenleiste seitlich verschieben, nie die ganze Seite.
+      const list = tabs[i]!.closest('ul')!;
+      list.scrollTo({ left: tabs[i]!.parentElement!.offsetLeft - list.offsetLeft - 16, behavior: 'smooth' });
+      fitHeight();
+    };
+    const go = (i: number) => {
+      const target = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[target]!.offsetLeft - slides[0]!.offsetLeft, behavior: 'smooth' });
+      // Wer am Ende einer langen Folie weiterklickt, landet am Anfang der nächsten.
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    track.addEventListener('scroll', () => {
+      const i = Math.round(track.scrollLeft / (slides[1] ? slides[1].offsetLeft - slides[0]!.offsetLeft : 1));
+      if (i !== current) {
+        setActive(i);
+        clearTimeout(settle);
+        settle = window.setTimeout(() => {
+          if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
+      }
+    }, { passive: true });
+    tabs.forEach((tab, i) =>
+      tab.addEventListener('click', (event) => {
+        event.preventDefault();
+        go(i);
+      }),
+    );
+    root.querySelectorAll<HTMLAnchorElement>('[data-voice-jump]').forEach((link) =>
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        go(Number(link.dataset.voiceJump));
+      }),
+    );
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') go(current + 1);
+      if (event.key === 'ArrowLeft') go(current - 1);
+    });
+    const observer = new ResizeObserver(fitHeight);
+    slides.forEach((slide) => observer.observe(slide));
+    setActive(0);
+  }
+</script>
+
+<style>
+  /* Platzhalter sichtbar markieren, bis die echten Inhalte da sind. */
+  .placeholder {
+    border-radius: var(--radius-sm, 0.25rem);
+    background: color-mix(in oklab, var(--color-brand-orange) 22%, transparent);
+    padding-inline: 0.25em;
+    box-decoration-break: clone;
+  }
+  .placeholder-photo,
+  .placeholder-card {
+    border: 2px dashed color-mix(in oklab, var(--color-brand-orange) 60%, transparent);
+    background: color-mix(in oklab, var(--color-brand-orange) 8%, transparent);
+  }
+
+  [data-voices],
+  .voice-track > article {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+  .voice-tabs {
+    scrollbar-width: none;
+  }
+  .voice-track {
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    transition: height 300ms ease;
+    scroll-padding-inline: 0;
+  }
+  .voice-track::-webkit-scrollbar {
+    display: none;
+  }
+  .voice-tab {
+    background: var(--background-secondary);
+    transition: background-color 150ms ease;
+  }
+  .voice-tab:hover {
+    background: color-mix(in oklab, var(--accent) 25%, var(--background-secondary));
+  }
+  .voice-tab[aria-current='true'] {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .voice-tab[aria-current='true'] .text-muted {
+    color: inherit;
+  }
+</style>
