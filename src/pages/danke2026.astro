@@ -26,6 +26,7 @@ import mackenziePhoto from '@/assets/danke2026/mackenzie-wena.jpg';
 import josephPhoto from '@/assets/danke2026/joseph-ssebunya.jpg';
 import sangoPhoto from '@/assets/danke2026/sango-shila.jpg';
 import cardMotif from '@/assets/danke2026/weihnachtskarte-tanne.jpg';
+import giftImage from '@/assets/home/gift-water-donation.jpg';
 
 const t = useTranslations('de');
 const newTab = t('nav.newTab');
@@ -184,6 +185,10 @@ const slides = countries.flatMap(({ country, voices }) => voices.map((voice) => 
 /** "Stimme aus Kenia", aber "Stimme aus der DR Kongo". */
 const from = (country: string) => (country === 'DR Kongo' ? 'der DR Kongo' : country);
 
+
+/** Wasserspenden zum Verschenken im WeWater-Shop (dieselben Produkte wie auf der Startseite). */
+const GIFT_AMOUNTS = [10, 25, 50, 100, 200];
+const giftUrl = (amount: number) => `https://shop.wewater.org/products/wasserspende-uber-${amount}-euro`;
 
 /** Kennzahlen für "Was wir gemeinsam erreicht haben". */
 const stats: { icon: IconName; value: string; label: string }[] = [
@@ -420,8 +425,47 @@ const stats: { icon: IconName; value: string; label: string }[] = [
     </div>
   </Section>
 
+  <!-- Wasserspende verschenken (Shop) -->
+  <Section class="grid items-center gap-10 md:grid-cols-2 lg:gap-16" aria-labelledby="danke-wasserspende">
+    <Picture
+      src={giftImage}
+      alt="Ein Junge trinkt Wasser aus einem Wasserhahn, ein zweiter Junge in blauer Schuluniform läuft lachend vorbei."
+      widths={[480, 720, 960, 1143]}
+      sizes="(min-width: 75rem) 36rem, (min-width: 48rem) 50vw, 100vw"
+      formats={['avif', 'webp']}
+      class="aspect-4/3 w-full rounded-3xl object-cover"
+    />
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-3">
+        <p class="eyebrow">Last-Minute-Geschenk</p>
+        <h2 id="danke-wasserspende" class="heading-2">Schenke eine Wasserspende zu Weihnachten</h2>
+      </div>
+      <div class="flex flex-col gap-4 text-lg">
+        <p>
+          Widme sie deinen Lieblingsmenschen: Du bekommst die Wasserspende als Karte zum Selbstausdrucken, als PDF
+          innerhalb von 24 Stunden. Ideal als Last-Minute-Geschenk – Gutes tun und Wasser spenden!
+        </p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p id="danke-wasserspende-betrag" class="text-sm font-semibold tracking-wide uppercase">Spendenhöhe wählen</p>
+        <ul class="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" aria-labelledby="danke-wasserspende-betrag">
+          {
+            GIFT_AMOUNTS.map((amount) => (
+              <li>
+                <Button href={giftUrl(amount)} variant="secondary" class="w-full px-0 whitespace-nowrap sm:w-auto sm:px-4">
+                  <span class="sr-only">Wasserspende über </span>
+                  {amount} €
+                </Button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Section>
+
   <!-- Dauerhaft unterstützen -->
-  <Section class="flex flex-col items-center gap-6 text-center">
+  <Section muted class="flex flex-col items-center gap-6 text-center">
     <h2 class="heading-2 max-w-2xl">Du möchtest uns dauerhaft unterstützen?</h2>
     <p class="text-lg">Alle Infos dazu findest du auf unserer Spendenseite.</p>
     <Button href="/spenden/" icon="arrow-right" size="lg">Jetzt dauerhaft unterstützen</Button>
