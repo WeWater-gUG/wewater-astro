@@ -26,6 +26,7 @@ import mackenziePhoto from '@/assets/danke2026/mackenzie-wena.jpg';
 import josephPhoto from '@/assets/danke2026/joseph-ssebunya.jpg';
 import sangoPhoto from '@/assets/danke2026/sango-shila.jpg';
 import cardMotif from '@/assets/danke2026/weihnachtskarte-tanne.jpg';
+import giftImage from '@/assets/wp/2026/11/APM-IMAGES_86.jpg';
 
 const t = useTranslations('de');
 const newTab = t('nav.newTab');
@@ -185,6 +186,10 @@ const slides = countries.flatMap(({ country, voices }) => voices.map((voice) => 
 const from = (country: string) => (country === 'DR Kongo' ? 'der DR Kongo' : country);
 
 
+/** Wasserspenden zum Verschenken im WeWater-Shop (dieselben Produkte wie auf der Startseite). */
+const GIFT_AMOUNTS = [10, 25, 50, 100, 200];
+const giftUrl = (amount: number) => `https://shop.wewater.org/products/wasserspende-uber-${amount}-euro`;
+
 /** Kennzahlen für "Was wir gemeinsam erreicht haben". */
 const stats: { icon: IconName; value: string; label: string }[] = [
   { icon: 'tint', value: '140', label: 'WeWater-Filter im Einsatz' },
@@ -202,6 +207,7 @@ const stats: { icon: IconName; value: string; label: string }[] = [
   <HeroOverlay
     image={heroPhoto}
     imageMobile={heroPhotoMobile}
+    quality={35}
     alt="Zwei Projektpartner in blauen WeWater-Shirts stehen vor einer Gruppe von Menschen unter einem Baum, daneben ein AQQAcube-Wasserfilter."
     size="large"
     objectPosition="bottom"
@@ -284,7 +290,7 @@ const stats: { icon: IconName; value: string; label: string }[] = [
                       sizes="(min-width: 48rem) 14rem, 6rem"
                       fit="cover"
                       position="top"
-                      quality={85}
+                      quality={60}
                       formats={['avif', 'webp']}
                       class="aspect-4/5 w-24 shrink-0 rounded-2xl object-cover md:w-full md:max-w-56"
                     />
@@ -360,9 +366,10 @@ const stats: { icon: IconName; value: string; label: string }[] = [
     <Picture
       src={cardMotif}
       alt="Motiv unserer Weihnachtskarte: eine gemalte Tanne in einem Wassereimer, darüber gelbe Sterne, darunter „Frohes Fest“"
-      widths={[288, 576]}
-      sizes="(min-width: 48rem) 18rem, 100vw"
+      widths={[288, 512, 576]}
+      sizes="18rem"
       formats={['avif', 'webp']}
+      quality={60}
       class="mx-auto w-full max-w-72 mix-blend-multiply"
     />
     <div class="flex max-w-(--container-prose) flex-col gap-6">
@@ -420,8 +427,48 @@ const stats: { icon: IconName; value: string; label: string }[] = [
     </div>
   </Section>
 
+  <!-- Wasserspende verschenken (Shop) -->
+  <Section class="grid items-center gap-10 md:grid-cols-2 lg:gap-16" aria-labelledby="danke-wasserspende">
+    <Picture
+      src={giftImage}
+      alt="Fröhliche Kinder und Erwachsene klatschen und jubeln neben einem blauen AQQAcube-Wasserfilter."
+      widths={[480, 720, 960, 1440]}
+      sizes="(min-width: 75rem) 36rem, (min-width: 48rem) 50vw, 100vw"
+      formats={['avif', 'webp']}
+      class="aspect-4/3 w-full rounded-3xl object-cover"
+    />
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-3">
+        <p class="eyebrow">Last-Minute-Geschenk</p>
+        <h2 id="danke-wasserspende" class="heading-2">Schenke eine Wasserspende zu Weihnachten</h2>
+      </div>
+      <div class="flex flex-col gap-4 text-lg">
+        <p>
+          Widme unsere personalisierte Wasserspende deinen Lieblingsmenschen: Du bekommst die Wasserspende als Karte
+          zum Selbstausdrucken innerhalb von 24 Stunden. Ideal als sinnvolles Last-Minute-Geschenk – Gutes tun und Wasser
+          spenden!
+        </p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p id="danke-wasserspende-betrag" class="text-sm font-semibold tracking-wide uppercase">Spendenhöhe wählen</p>
+        <ul class="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" aria-labelledby="danke-wasserspende-betrag">
+          {
+            GIFT_AMOUNTS.map((amount) => (
+              <li>
+                <Button href={giftUrl(amount)} variant="secondary" class="w-full px-0 whitespace-nowrap sm:w-auto sm:px-4">
+                  <span class="sr-only">Wasserspende über </span>
+                  {amount} €
+                </Button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Section>
+
   <!-- Dauerhaft unterstützen -->
-  <Section class="flex flex-col items-center gap-6 text-center">
+  <Section muted class="flex flex-col items-center gap-6 text-center">
     <h2 class="heading-2 max-w-2xl">Du möchtest uns dauerhaft unterstützen?</h2>
     <p class="text-lg">Alle Infos dazu findest du auf unserer Spendenseite.</p>
     <Button href="/spenden/" icon="arrow-right" size="lg">Jetzt dauerhaft unterstützen</Button>
