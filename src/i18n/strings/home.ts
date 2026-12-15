@@ -111,6 +111,20 @@ export default defineStrings({
   'home.news.pages': { de: 'Beiträge durchblättern', en: 'Browse the posts', fr: 'Parcourir les articles' },
   'home.news.page': { de: 'Ab Beitrag {n} anzeigen', en: 'Show from post {n}', fr: "Afficher à partir de l'article {n}" },
 
+  // Christmas 2026: banner to the thank-you page /danke2026/ (remove after the Christmas season)
+  'home.danke.eyebrow': { de: 'Weihnachten 2026', en: 'Christmas 2026', fr: 'Noël 2026' },
+  'home.danke.title': {
+    de: 'Danke, dass du auch 2026 dabei warst',
+    en: 'Thank you for being with us in 2026',
+    fr: "Merci d'avoir été à nos côtés en 2026",
+  },
+  'home.danke.text': {
+    de: 'Unsere Projektpartner:innen aus Kenia, der DR Kongo und Uganda erzählen, was sich durch deine Unterstützung verändert hat.',
+    en: 'Our project partners in Kenya, the DR Congo and Uganda tell what your support has changed.',
+    fr: 'Nos partenaires de projet au Kenya, en RD Congo et en Ouganda racontent ce que votre soutien a changé.',
+  },
+  'home.danke.cta': { de: 'Zur Dankeseite', en: 'To the thank-you page', fr: 'Voir la page de remerciement' },
+
   // Water donation as a gift (shop)
   'home.gift.eyebrow': { de: 'Geschenkidee', en: 'Gift idea', fr: 'Idée cadeau' },
   'home.gift.title': { de: 'Individuelle Wasserspende', en: 'Individual water donation', fr: "Don d'eau à titre individuel" },

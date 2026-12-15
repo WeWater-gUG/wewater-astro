@@ -95,13 +95,13 @@ const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR',
 
   {
     /*
-      Weihnachten 2026: Banner zur Dankeseite /danke2026/ (nur Deutsch, die Dankeseite gibt es nur auf Deutsch).
-      Nach der Weihnachtszeit einfach diesen Block löschen.
+      Weihnachten 2026: Banner zur Dankeseite /danke2026/ (in allen drei Sprachen).
+      Nach der Weihnachtszeit diesen Block und die Texte home.danke.* in src/i18n/strings/home.ts löschen.
     */
-    locale === 'de' && (
+    (
       <aside class="container-page pt-(--space-section)" aria-labelledby="home-danke">
         <a
-          href="/danke2026/"
+          href={localizePath('/danke2026/', locale)}
           class="danke-banner bg-foreground shadow-surface group grid overflow-hidden rounded-3xl text-white md:grid-cols-[2fr_3fr]"
         >
           <Picture
@@ -114,14 +114,11 @@ const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR',
             class="aspect-16/9 size-full object-cover object-bottom md:aspect-auto"
           />
           <div class="flex flex-col items-start justify-center gap-4 p-6 md:p-10">
-            <p class="eyebrow text-accent">Weihnachten 2026</p>
-            <h2 id="home-danke" class="heading-2 text-white">Danke, dass du auch 2026 dabei warst</h2>
-            <p class="text-lg text-white/85">
-              Unsere Projektpartner:innen aus Kenia, der DR Kongo und Uganda erzählen, was sich durch deine Unterstützung
-              verändert hat.
-            </p>
+            <p class="eyebrow text-accent">{t('home.danke.eyebrow')}</p>
+            <h2 id="home-danke" class="heading-2 text-white">{t('home.danke.title')}</h2>
+            <p class="text-lg text-white/85">{t('home.danke.text')}</p>
             <span class={buttonVariants({ variant: 'primary' })} aria-hidden="true">
-              Zur Dankeseite
+              {t('home.danke.cta')}
               <Icon name="arrow-right" class="transition-transform group-hover:translate-x-1" />
             </span>
           </div>

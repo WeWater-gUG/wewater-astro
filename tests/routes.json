@@ -142,6 +142,16 @@
       "visual": false
     },
     {
+      "path": "/en/danke2026/",
+      "lighthouse": true,
+      "visual": false
+    },
+    {
+      "path": "/fr/danke2026/",
+      "lighthouse": true,
+      "visual": false
+    },
+    {
       "path": "/impressum/",
       "lighthouse": true,
       "visual": false
