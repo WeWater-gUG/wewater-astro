@@ -223,7 +223,7 @@ export const VOICES: Voice[] = [
 export const STATS: { icon: IconName; value: L; label: L }[] = [
   {
     icon: 'tint',
-    value: { de: '140', en: '140', fr: '140' },
+    value: { de: '137', en: '137', fr: '137' },
     label: { de: 'WeWater-Filter im Einsatz', en: 'WeWater filters in use', fr: 'filtres WeWater en service' },
   },
   {
